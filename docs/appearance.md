@@ -17,6 +17,7 @@ Aurora Plus 全库使用统一外观，没有材质属性、档位、切换 API 
 | `ui/src/utils/button-group-context.js` | ButtonGroup/FloatingToolbar 注入统一的尺寸、方向和配色，操作项与 Divider 通过 Vue 上下文读取 |
 | `ui/src/theme/mixins/_control-group.scss` | 胶囊边框、留白、操作项和图标尺寸的单一配方，由按钮组、工具条和操作项各自样式引用 |
 | `ui/src/theme/mixins/_window-chrome.scss` | WindowTitleBar/MenuBar 共用的贴边玻璃表面与菜单操作项布局，菜单按钮的材质直接复用公共 surfaces 模块 |
+| `ui/src/components/menu/AuMenu.scss`、`AuMenuItem.scss` | rail 栏体与入口几何，选中态以文字前景色和栏体底色调用公共 `interaction.selected`，主色只用于图标与名称；尺寸与公开用法见 [Menu](../vitepress/components/menu.md#图标侧边栏) |
 | `ui/src/utils/use-submenu-hover.js`、`ui/src/theme/mixins/_submenu.scss` | MenuBar 与 ContextMenu 共用的悬停意图、关闭缓冲与透明鼠标通道 |
 
 ## 独立图标按钮几何

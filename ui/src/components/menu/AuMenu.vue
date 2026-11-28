@@ -10,8 +10,10 @@
   >
     <slot></slot>
     <li v-if="$slots.bottom && mode === 'rail'" class="au-menu__rail-spacer"></li>
-    <li v-if="$slots.bottom && mode === 'rail'" class="au-menu__rail-bottom">
-      <slot name="bottom" />
+    <li v-if="$slots.bottom && mode === 'rail'" class="au-menu__rail-footer">
+      <ul class="au-menu__rail-bottom au-list-reset">
+        <slot name="bottom" />
+      </ul>
     </li>
   </ul>
 </template>

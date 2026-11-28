@@ -21,6 +21,8 @@ import menuRailSource from '../.vitepress/theme/examples/menu/MenuRail.vue?demo-
 
 ## 图标侧边栏
 
+`mode="rail"` 使用64px宽的中性侧栏，栏体内边距为上下8px、左右7px，菜单项间距2px。图标在上、名称在下，单项宽48px、最小高46px，内边距为上下4px、左右2px，图文间距2px，文字11px。未选项无独立图标托盘，选中项使用中性浅底，图标和名称使用主色；浅色主题栏体为白色，深色主题跟随统一表面。底部内容与主菜单之间提供分隔线，分隔线下方留6px内边距，高度不足时可纵向滚动。设置 `collapse` 后栏宽48px，仅保留44px方形图标入口。
+
 <DemoBlock
   title="图标侧边栏"
   :source="menuRailSource"
@@ -53,7 +55,7 @@ import menuRailSource from '../.vitepress/theme/examples/menu/MenuRail.vue?demo-
 | 插槽名 | 说明 |
 | --- | --- |
 | default | 放置 AuMenuItem |
-| bottom | 仅 rail 模式下渲染；底部固定内容，不参与键盘导航与选中 |
+| bottom | 仅 rail 模式下渲染；放置 AuMenuItem，靠底排列并共用受控选中、方向键和焦点管理 |
 
 ### Exposes
 

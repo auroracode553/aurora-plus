@@ -30,21 +30,35 @@
   align-items: center;
 }
 
-/* rail：窄图标侧边栏，图标在上、文字在下，支持底部固定插槽。 */
+/* rail：整栏使用中性表面，入口保持无托盘的极简图文排列。 */
 .au-menu.is-rail {
-  width: 56px;
+  width: 64px;
   height: 100%;
-  padding: 8px 0 10px;
+  min-height: 0;
+  padding: 8px 7px;
   flex-direction: column;
   align-items: center;
+  gap: 2px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  border-right: 1px solid var(--au-color-border-muted);
+  background: var(--au-surface-background);
 }
 
 .au-menu.is-rail.is-collapsed {
   width: 48px;
+  padding-inline: 1px;
 }
 
 .au-menu__rail-spacer {
   flex: 1;
+  min-height: 16px;
+}
+
+.au-menu__rail-footer {
+  width: 48px;
+  flex: none;
 }
 
 .au-menu__rail-bottom {
@@ -52,7 +66,13 @@
   width: 100%;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--au-color-border-muted);
+}
+
+.au-menu.is-rail.is-collapsed .au-menu__rail-footer {
+  width: 44px;
 }
 
 .au-menu.is-disabled {
