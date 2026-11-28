@@ -6,7 +6,7 @@ import drawerBasicSource from '../.vitepress/theme/examples/drawer/DrawerBasic.v
 
 # Drawer 抽屉
 
-从视口边缘滑出的内容容器，适合设置面板、详情面板和分步编辑。
+从视口边缘打开的对话面板。
 
 ## 基础用法
 

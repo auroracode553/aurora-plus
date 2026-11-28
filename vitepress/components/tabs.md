@@ -6,11 +6,7 @@ import tabsBasicSource from '../.vitepress/theme/examples/tabs/TabsBasic.vue?dem
 
 # Tabs 标签页
 
-`AuTabs` 用于同一内容区域内的并列视图切换。
-
 ## 基础用法
-
-省略 `type` 时使用 `default` 分段式：浅色底轨与选中表面区分当前标签，默认高度为 36px，颜色随主题调整。`type="simple"` 使用透明底、文字下划线的简约样式。
 
 <DemoBlock
   title="默认分段式与 Simple 简约式"
@@ -19,7 +15,7 @@ import tabsBasicSource from '../.vitepress/theme/examples/tabs/TabsBasic.vue?dem
   <TabsBasic />
 </DemoBlock>
 
-`fill` 让按钮等宽填满可用宽度。分段式的选中表面覆盖整个按钮；简约式的下划线仍与文字等宽。切换标签时，选中指示层直接定位到当前标签。标签值支持字符串或数字，通过 `valueKey` 指定对应字段；禁用项不能被选择。方向键、Home 和 End 可在可用标签间切换。
+用方向键、Home 和 End 在可用标签间切换。
 
 ## Tabs API
 

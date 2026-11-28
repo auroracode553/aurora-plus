@@ -14,7 +14,7 @@ import updateSourcesSource from '../.vitepress/theme/examples/update-dialog/Upda
 
 # UpdateDialog 更新对话框
 
-展示检查、下载与安装状态，通过受控属性更新界面，通过事件通知操作。
+用 `status` 控制更新状态，监听事件执行检查、下载和安装。
 
 ## 检查更新
 
@@ -30,7 +30,7 @@ import updateSourcesSource from '../.vitepress/theme/examples/update-dialog/Upda
 
 ## 更新日志
 
-`release-notes` 可直接传入日志原文，支持标题、列表、引用、链接、表格和代码块。原始 HTML 按文本展示；链接支持 HTTP、HTTPS 和邮件地址，图片支持 HTTP、HTTPS 地址。
+`release-notes` 支持 Markdown 标题、列表、引用、链接、表格和代码块。原始 HTML 按文本展示。链接支持 HTTP、HTTPS、`mailto:`，图片支持 HTTP、HTTPS。
 
 <DemoBlock title="更新日志" :source="updateMarkdownSource">
   <UpdateMarkdown />
@@ -43,8 +43,6 @@ import updateSourcesSource from '../.vitepress/theme/examples/update-dialog/Upda
 </DemoBlock>
 
 ## 更新源
-
-`source` 表示选择偏好，`active-source` 表示当前操作实际使用的源；空 `source` 表示自动选择。
 
 <DemoBlock title="并行检查、备用源与失败结果" :source="updateSourcesSource">
   <UpdateSources />
@@ -70,11 +68,7 @@ import updateSourcesSource from '../.vitepress/theme/examples/update-dialog/Upda
 
 ## 操作语义
 
-`check`、`download`、`install`、`retry` 只发出事件，不自动改变 `status`。`cancel`、`later`、`skip` 同时关闭窗口；关闭按钮、Escape 和实例 `close()` 只关闭窗口。
-
-启用 `show-background` 后，发现新版本时显示“后台更新”，下载中显示“转到后台”。点击先发出 `background`，再以 `background` 原因关闭窗口，不额外发出 `download` 或 `cancel`。调用方须在 `background` 回调中启动或保留下载，并在关闭处理时区分此原因；组件不执行下载或安装。
-
-自定义更新说明正文使用 `release-notes` 插槽。
+调用方执行更新操作并回写 `status`。关闭按钮、Escape 和 `close()` 只关闭窗口。收到 `background` 后由调用方开始或继续下载，并在 `close` 中识别 `background` 原因。该操作不会触发 `download` 或 `cancel` 事件。
 
 ## UpdateDialog API
 
@@ -110,7 +104,7 @@ import updateSourcesSource from '../.vitepress/theme/examples/update-dialog/Upda
 | sourceSelectable | 是否允许手动选择源 | boolean | true |
 | sourceDisabled | 额外禁止切换源 | boolean | false |
 
-其余 `AuDialog` 属性同样适用，例如 `append-to-body`、`lock-scroll`、`show-close`、`close-on-press-escape`、`close-on-click-modal`、`max-height` 与 `z-index`。
+也可传入 [Dialog 属性](./dialog#attributes)。
 
 ### Status
 
@@ -145,7 +139,7 @@ const releaseNotes = [
 
 ### renderReleaseNotesMarkdown
 
-需要在其他区域展示同一份日志时，可调用 `renderReleaseNotesMarkdown(notes)` 获取 HTML。参数支持字符串或由字符串、`UpdateVersionNote` 组成的数组；空内容返回空字符串，样式由调用方提供。
+将日志字符串或由字符串、`UpdateVersionNote` 组成的数组转换为 HTML。空内容返回空字符串，样式由调用方提供。
 
 ```vue
 <template>

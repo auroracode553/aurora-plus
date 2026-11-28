@@ -6,9 +6,7 @@ import dropdownBasicSource from '../.vitepress/theme/examples/dropdown/DropdownB
 
 # Dropdown 下拉菜单
 
-用于将一组低频或次级操作收纳到触发器附近。
-
-`items` 渲染单层命令列表，不解析 `children`。需要自定义菜单结构时使用 `menu` 插槽，并通过作用域方法 `select(item)` 执行选择、`close()` 关闭菜单。
+`items` 只渲染单层菜单。自定义菜单使用 `menu` 插槽。
 
 ## 基础用法
 
@@ -71,4 +69,4 @@ import dropdownBasicSource from '../.vitepress/theme/examples/dropdown/DropdownB
 | --- | --- |
 | trigger | 触发菜单的按钮或链接 |
 | default | 未提供 trigger 时作为触发器内容 |
-| menu | 自定义菜单内容；可接收 close 和 select 作用域方法 |
+| menu | 自定义菜单。用 `select(item)` 选择命令，`close()` 关闭菜单 |

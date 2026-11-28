@@ -14,17 +14,13 @@ import loadingServiceSource from '../.vitepress/theme/examples/loading/LoadingSe
 
 # Loading 加载
 
-在异步数据尚未就绪时覆盖目标区域并显示进度状态。
-
 ## 内置样式
-
-通过 `variant` 选择环形 ring、三点 dots、律动条 bars 或轨道 orbit。默认 ring 保持原有紧凑尺寸；各样式共用主题主色，支持 small / default / large 与独立 Spinner 的 compact。
 
 <DemoBlock title="四种加载样式" :source="loadingVariantsSource">
   <LoadingVariants />
 </DemoBlock>
 
-组件、服务和指令使用同名属性，例如 `v-loading="{ loading: true, variant: 'dots' }"` 与 `AuLoading.service({ variant: 'orbit' })`。自定义 spinner 插槽、svg 或图标组件优先于内置样式。
+组件、服务和指令均用 `variant` 选择样式。自定义图标或 SVG 优先于内置样式。
 
 ## 区域加载
 
@@ -45,19 +41,6 @@ import loadingServiceSource from '../.vitepress/theme/examples/loading/LoadingSe
 >
   <LoadingService />
 </DemoBlock>
-
-```js
-import { AuLoading } from 'aurora-plus';
-
-const loading = AuLoading.service({
-  lock: true,
-  text: '正在保存…',
-  variant: 'orbit',
-});
-
-loading.setText('正在刷新列表…');
-loading.close();
-```
 
 ## AuLoading 组件
 

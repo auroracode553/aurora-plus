@@ -6,8 +6,6 @@ import dialogBasicSource from '../.vitepress/theme/examples/dialog/DialogBasic.v
 
 # Dialog 对话框
 
-通过 `v-model` 控制的模态内容容器。
-
 ## 基础用法
 
 <DemoBlock

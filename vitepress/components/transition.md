@@ -6,7 +6,7 @@ import exampleSource from '../.vitepress/theme/examples/transition/TransitionBas
 
 # Transition 动画
 
-`AuTransition / AuTransitionGroup` 为内容显隐与列表增删提供轻量、可中断的进入和退出动画。列表支持依次进入。
+`AuTransition` 处理单个元素的显隐，`AuTransitionGroup` 处理列表增删和排序。
 
 ## 基础用法
 
@@ -14,7 +14,7 @@ import exampleSource from '../.vitepress/theme/examples/transition/TransitionBas
   <TransitionBasic />
 </DemoBlock>
 
-`AuTransition` 的默认插槽需要一个可动画的元素，配合 `v-if` 或 `v-show` 使用。`AuTransitionGroup` 的每个直接子项必须具有稳定且唯一的 `key`，支持增删与排序时的位置过渡。进入和退出预设使用独立的位移、缩放属性，保留内容自身的 transform 定位。列表位置过渡会使用外层 transform；需要保留自定位变换时，将该元素放在具有稳定 key 的容器内。
+`AuTransition` 的默认插槽应只有一个可动画元素，可配合 `v-if` 或 `v-show` 使用。`AuTransitionGroup` 每个直接子项须有稳定且唯一的 `key`。列表位置过渡使用直接子项的 `transform`，需要自定义变换的元素应放进带 `key` 的外层容器。
 
 ## Transition / TransitionGroup API
 

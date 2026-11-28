@@ -8,8 +8,6 @@ import inputSizesSource from '../.vitepress/theme/examples/input/InputSizes.vue?
 
 # Input 输入框
 
-`AuInput` 通过 `type` 统一提供普通输入、搜索、密码和 `textarea` 多行输入。
-
 ## 基础用法
 
 <DemoBlock
@@ -21,7 +19,7 @@ import inputSizesSource from '../.vitepress/theme/examples/input/InputSizes.vue?
 
 ## 尺寸
 
-单行输入框的 `small`、`default`、`large` 高度分别为 28、32、40px。视口宽度不超过 640px，或设备主要使用无悬停能力的触屏时，分别为 36、44、48px，输入文字为 16px。多行输入框仍由 `rows` 和内容高度决定。
+`small`、`default`、`large` 的单行高度依次为 28、32、40px。视口宽度不超过 640px，或主指针为粗指针且不支持悬停时，高度依次为 36、44、48px，字号为 16px。
 
 <DemoBlock title="三种尺寸" :source="inputSizesSource">
   <InputSizes />

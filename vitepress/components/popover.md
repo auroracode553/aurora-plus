@@ -6,7 +6,7 @@ import popoverBasicSource from '../.vitepress/theme/examples/popover/PopoverBasi
 
 # Popover 弹出层
 
-`AuPopover` 是可承载任意 Vue 内容的锚点浮层，提供受控显示、主轴自动翻转、视口避让、点击外部关闭、Escape 关闭和焦点返回。
+在触发器旁显示 Vue 内容，空间不足时自动调整方位。
 
 ## 基础用法
 

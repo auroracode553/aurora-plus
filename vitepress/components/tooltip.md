@@ -8,11 +8,7 @@ import helpTooltipBasicSource from '../.vitepress/theme/examples/tooltip/HelpToo
 
 # Tooltip 文字提示
 
-用于解释图标按钮、缩略文本或状态。
-
-首选方向与对侧空间均不足时隐藏气泡。Teleport 不会超出宿主视图边界。
-
-触发区域保留插槽内容的最小宽度；包装固定尺寸的图标按钮时，按钮与触发区域不会被同行输入框压窄。
+首选方向与对侧空间均不足时隐藏气泡。触发区域保留插槽内容的最小宽度。
 
 ## 基础用法
 
@@ -25,9 +21,7 @@ import helpTooltipBasicSource from '../.vitepress/theme/examples/tooltip/HelpToo
 
 ## HelpTooltip 图标提示
 
-`AuHelpTooltip` 提供 16px 圆形问号图标，悬浮立即显示说明，点击后保留；点击外部、窗口失焦、禁用或 `active` 变为 `false` 时关闭。没有标题、正文、说明行或内容插槽时不显示入口。
-
-说明可通过 `title`、`content` 和 `lines` 组合，也可用 `content` 插槽完全提供。正文完整换行，内容区最高 60vh，超出后在提示内部滚动；浮层的翻转和视口边界沿用 Tooltip。
+悬停显示说明，点击固定。点击外部、窗口失焦、禁用或 `active` 变为 `false` 时关闭。无说明内容时隐藏图标。正文换行并在超过 60vh 时内部滚动。
 
 <DemoBlock title="圆形图标与多行说明" :source="helpTooltipBasicSource">
   <HelpTooltipBasic />

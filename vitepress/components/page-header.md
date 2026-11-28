@@ -14,8 +14,6 @@ import exampleSource from '../.vitepress/theme/examples/page-header/PageHeaderBa
   <PageHeaderBasic />
 </DemoBlock>
 
-组件通过 `back` 事件通知返回操作，路由或历史切换由调用方处理。
-
 ## PageHeader API
 
 ### Attributes
@@ -31,7 +29,7 @@ import exampleSource from '../.vitepress/theme/examples/page-header/PageHeaderBa
 
 | 事件名 | 说明 | 参数 |
 | --- | --- | --- |
-| back | 点击返回按钮 | (event) |
+| back | 点击返回按钮，由调用方处理导航 | (event) |
 
 ### Slots
 

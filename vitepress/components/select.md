@@ -6,9 +6,7 @@ import selectBasicSource from '../.vitepress/theme/examples/select/SelectBasic.v
 
 # Select 选择器
 
-`AuSelect` 使用 Aurora Plus 的紧凑列表弹层呈现选项，并统一尺寸、焦点、禁用态和错误态。
-
-`small`、`default`、`large` 触发框高度分别为 28、32、40px。视口宽度不超过 640px，或设备主要使用无悬停能力的触屏时，分别为 36、44、48px，选项最小行高同步适配，文字为 16px。
+使用 `option` 或 `optgroup` 声明选项。
 
 ## 基础用法
 
@@ -26,7 +24,7 @@ import selectBasicSource from '../.vitepress/theme/examples/select/SelectBasic.v
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | modelValue | 当前选中值 | string / number / boolean | '' |
-| size | 尺寸 | small / default / large | default |
+| size | 触发框尺寸与 [Input](/components/input#尺寸) 一致 | small / default / large | default |
 | disabled | 是否禁用 | boolean | false |
 | invalid | 是否显示错误态 | boolean | false |
 | fitContent | 是否根据全部可见选项中的最长内容自适应宽度 | boolean | false |

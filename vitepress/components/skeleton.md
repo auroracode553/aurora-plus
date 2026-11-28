@@ -10,8 +10,6 @@ import throttleSource from '../.vitepress/theme/examples/skeleton/SkeletonThrott
 
 # Skeleton 骨架屏
 
-在内容就绪前展示与真实布局接近的占位块，适合文章、成员列表和图片卡片的首次加载。
-
 ## 基础用法与占位形状
 
 <DemoBlock title="行数、动画与形状" :source="basicSource">

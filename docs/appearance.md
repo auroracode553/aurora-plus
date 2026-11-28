@@ -16,7 +16,7 @@ Aurora Plus 全库使用统一外观，没有材质属性、档位、切换 API 
 | `ui/src/utils/button-group-context.js` | ButtonGroup/FloatingToolbar 注入统一的尺寸、方向和配色，操作项与 Divider 通过 Vue 上下文读取 |
 | `ui/src/theme/mixins/_control-group.scss` | 胶囊边框、留白、操作项和图标尺寸的单一配方，由按钮组、工具条和操作项各自样式引用 |
 | `ui/src/theme/mixins/_window-chrome.scss` | WindowTitleBar/MenuBar 共用的贴边玻璃表面与菜单操作项布局 |
-| `ui/src/components/menu/AuMenu.scss`、`AuMenuItem.scss` | rail 栏体与入口几何，选中态以文字前景色和栏体底色调用公共 `interaction.selected`，主色只用于图标与名称；尺寸与公开用法见 [Menu](../vitepress/components/menu.md#图标侧边栏) |
+| `ui/src/components/menu/AuMenu.scss`、`AuMenuItem.scss` | rail 栏体与入口几何，选中态使用公共 `interaction.selected`，主色用于图标与名称。[使用示例](../vitepress/components/menu.md#图标侧边栏) |
 | `ui/src/utils/use-submenu-hover.js`、`ui/src/theme/mixins/_submenu.scss` | MenuBar 与 ContextMenu 共用的悬停意图、关闭缓冲与透明鼠标通道 |
 
 ## 独立图标按钮几何
@@ -49,24 +49,27 @@ FloatingToolbar 自身提供 `button-group-context.js` 上下文，插槽内直�
 
 动作项沿用点击提交、禁用、加载与自定义语义色；selected 由宿主控制，支持独立操作项的选中状态。按压复用现有 85/180ms 整面反馈，深浅主题与反色组沿用既有语义。Flutter 参考的 TabBar 是 56px 导航结构，不能据此宣称紧凑 Web 操作组与其逐帧或像素一致。
 
+## MenuBar
+
+菜单栏高 30px，顶部按钮高 26px，菜单项最小高度为 28px。顶部按钮和各级菜单项统一使用 5px 圆角，悬停、活动、按压和键盘聚焦共用状态样式。根菜单的展开状态由 `openIndex` 管理，展开时应用活动态。下拉面板与各级子菜单面板使用公共菜单材质和 10px 外圆角，根面板与栏体间隔 4px。
+
+面板按需渲染快捷键与勾选列，组件管理菜单键盘操作及点击外部关闭。窗口拖拽、标题栏双击及窗口事件由对应组件处理。
+
 ## 表面绘制
 
 WindowTitleBar 和 MenuBar 的整栏使用公共固定磨砂，底色直接引用公共表面令牌，不单独维护透明度；分界线使用前景色的 6%。浅色呈清亮白色磨砂，深色采用石墨底，避免系统 Acrylic 的灰底主导长条外观。整栏不加高光与浮动阴影。标题栏默认高 32px，自绘窗口控件完整命中宽 40px、高度填满栏体，默认透明，悬停与按压使用铺满命中区的矩形反馈，不使用胶囊、内缩底面或按压缩放；键盘焦点保留内描边。标题栏在浏览器与 Electron 中均可渲染自绘外观和受控交互，仅在 Electron 中自动检测 Window Controls Overlay，启用后隐藏自绘控件并通过覆盖区环境变量预留位置及高度；独立的 `aurora-plus/electron` 主进程入口管理原生控件、主题与关闭意图，普通组件入口不引入 Electron。
-
-MenuBar 根菜单的展开状态由 `openIndex` 管理，展开时应用 CSS 活动态。MenuBarPanel 使用公共菜单面板材质及 28px 行高，按需渲染快捷键与勾选列。拖拽区、no-drag 操作区、标题双击、窗口事件、菜单键盘及点击外部关闭仍由原组件管理；视觉层不依赖 Electron 或宿主业务。按钮、菜单项和面板的尺寸与圆角统一维护在组件文档。[MenuBar 外观](../vitepress/components/menu-bar.md#外观)
 
 背景磨砂仅用于浮层和贴边栏，使用公共 `--au-surface-blur=8px`、`--au-surface-saturation=100%`；Dialog/Drawer 的浅/深 blur 为 16/8px，saturation=1.5。普通按钮、输入框、选择器控制区、按钮组和实体滑块不启用背景滤镜。表面直接通过公共 CSS 声明，不生成 Canvas 位移图、PNG data URL、SVG 滤镜或附加高光节点。
 
 Button、ButtonGroupItem 和菜单操作项通过 CSS `:active` 缩放到 0.975，释放恢复到 1；按压/恢复的默认时长为 85/180ms，曲线复用全局 `(0.23,1,0.32,1)`，不改变透明度或逐帧重绘阴影。窗口控件只切换背景与文字颜色，不执行缩放。颜色与阴影使用全局语义变量，主题变化由 CSS 继承即时生效。
 
-Card、CollapseItem 和 MenuList 属于正文承载表面：保留既有底色、边框、阴影与 hoverable/展开动画，不建立背景滤镜。`mixins/_surfaces.scss` 的 content 配方统一关闭标准与 WebKit 背景滤镜，避免长页面中大面积、嵌套表面随滚动重复合成。模态全屏交互层保持透明，图片预览保留独立底幕。
+Card、CollapseItem 和 MenuList 使用正文表面。CollapseItem 的外轮廓为直角。`mixins/_surfaces.scss` 的 content 配方关闭标准与 WebKit 背景滤镜，避免长页面中大面积、嵌套表面随滚动重复合成。模态全屏交互层保持透明，图片预览保留独立底幕。
 
 颜色遵守原语义。全部文字表面统一使用 98% 覆盖率，浅色取白色、深色取主题石墨色；普通与 elevated 表面指向同一底色，subtle 只改变面色。MenuBar、Dropdown、ContextMenu、Popover、Tooltip、Select、日期/时间/树选择面板、Dialog、Drawer、Message/MessageBox、按钮组和工具条均沿公共令牌或同一 Sass 配方取色；Avatar 和 Tag 的语义浅底合成在公共底面上，Switch 关闭轨道和局部 Loading 也不再单独稀释底面。选中、悬停、禁用、进度/滑块和颜色预览继续使用各自的状态与数据色；透明内容容器、模态交互层和图片预览底幕保留既有职责。Button 不使用品牌投影或附加轮廓。加载按钮保持正常表面并阻止点击；禁用按钮无阴影和按压。表格、树和正文滚动容器不增加着色背景；固定列保留不透明的内容底色，避免横向滚动时后方文字透出并重叠。
 
 ## 动效和提交
 
-- Tabs 指示线的位置和尺寸采用 stiffness=1000、dampingRatio=1，阈值 0.001；物理积分使用解析解，中断时保留当前速度。
-- Tabs 选中层按当前标签的实际尺寸与位置直接定位，支持横向滚动。
+- Tabs 选中层按当前标签的实际尺寸与位置直接定位，切换时立即更新，支持横向滚动。
 - Switch 使用不透明白色实体滑块和公共轻阴影，默认 200ms CSS 位置/轨道色过渡；拖动期间关闭过渡，直接跟随指针。不计算速度样本、形变或材质弹簧，窗口 blur 监听只在持有指针期间存在。
 - Switch 指针横移立即更新临时目标，RTL 反转方向；松手以 0.5 吸附，最多提交一次。取消、纵向接管、窗口失焦和失去可用性均恢复宿主值。宿主拒绝更新时，下一次 Vue 更新后回到绑定值，不保留另一份业务状态。
 - Slider 的拖动、键盘和外部值均直接定位，填充与实体滑块共用实际比例，不创建展示值弹簧或动画循环。原有 input/change 触发时机和键盘 range 保留，滑块不缩放。

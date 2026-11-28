@@ -6,7 +6,7 @@ import exampleSource from '../.vitepress/theme/examples/number/NumberBasic.vue?d
 
 # Number 滚动数字
 
-`AuNumber` 逐位滚动展示数值，支持负数、小数和千分位。数字字号继承外部文字样式。
+逐位滚动显示数值，继承容器字号。
 
 ## 基础用法
 
@@ -14,16 +14,14 @@ import exampleSource from '../.vitepress/theme/examples/number/NumberBasic.vue?d
   <NumberBasic />
 </DemoBlock>
 
-`null`、`undefined`、NaN 和无穷值显示 `—`。精度限制在 0–20 位；地区设置控制分隔符，数字统一使用 0–9。无效地区设置回退为 en-US。
-
 ## Number API
 
 ### Attributes
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| value | 显示数值 | number | null |
-| precision | 小数位数 | number | 0 |
+| value | 显示数值。空值或非有限数值显示 `—` | number | null |
+| precision | 小数位数，0–20 | number | 0 |
 | grouping | 启用千分位分组 | boolean | true |
-| locale | 数字格式地区 | string | en-US |
+| locale | 地区设置决定分隔符，数字使用 0–9。无效设置使用 en-US | string | en-US |
 | animated | 启用滚动过渡 | boolean | true |

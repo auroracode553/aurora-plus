@@ -6,7 +6,7 @@ import checkboxBasicSource from '../.vitepress/theme/examples/checkbox/CheckboxB
 
 # Checkbox 多选框
 
-用于表达可独立选择的选项，也可以把多个复选框绑定到同一个数组来管理多选结果。
+将多个复选框绑定到同一个数组可管理多选结果。
 
 ## 基础用法
 

@@ -6,7 +6,7 @@ import virtualListBasicSource from '../.vitepress/theme/examples/virtual-list/Vi
 
 # VirtualList 虚拟列表
 
-`AuVirtualList` 面向固定行高数据，只渲染视口与 overscan 缓冲区内的项目。
+按固定行高渲染视口与 `overscan` 范围内的项目。容器须有可计算高度，行高须与 `itemHeight` 一致。
 
 ## 基础用法
 
@@ -18,8 +18,6 @@ import virtualListBasicSource from '../.vitepress/theme/examples/virtual-list/Vi
 </DemoBlock>
 
 ## VirtualList API
-
-容器需有可计算高度，列表项高度须与 `itemHeight` 一致。
 
 ### Attributes
 

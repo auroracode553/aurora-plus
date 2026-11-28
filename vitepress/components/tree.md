@@ -6,7 +6,7 @@ import treeBasicSource from '../.vitepress/theme/examples/tree/TreeBasic.vue?dem
 
 # Tree 树形导航
 
-`AuTree` 用于紧凑的层级导航。
+接收已经展开为可见行的树节点数组。
 
 ## 基础用法
 

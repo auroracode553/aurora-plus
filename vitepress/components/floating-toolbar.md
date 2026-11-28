@@ -8,7 +8,7 @@ import floatingToolbarBasicSource from '../.vitepress/theme/examples/floating-to
 
 `AuFloatingToolbar` 根据目标矩形定位，并在上方空间不足时自动切换到下方。
 
-工具条使用玻璃胶囊轮廓。插槽内的 `AuButtonGroupItem` 自动继承工具条尺寸，图标操作项保持正圆，边框与留白合计 4px；`AuDivider` 自动采用控制组间距。无需再嵌套带背景的按钮组容器。
+直接在默认插槽中放置 `AuButtonGroupItem` 和 `AuDivider`。操作项继承工具条尺寸。
 
 ## 基础用法
 

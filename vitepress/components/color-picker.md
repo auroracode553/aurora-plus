@@ -8,11 +8,11 @@ import colorPickerFixedSource from '../.vitepress/theme/examples/color-picker/Co
 
 # ColorPicker 颜色选择器
 
-`AuColorPicker` 默认用于自定义颜色，不传 `type` 或传 `type=""` 均可；固定色板使用 `type="fixed"`。`AuColorSwatch` 用于独立的预设色块。
+`AuColorPicker` 用于取色，`AuColorSwatch` 用于独立的预设色块。
 
 ## 自定义颜色（默认）
 
-使用 `<AuColorPicker v-model="color" />` 即可打开取色画板，仅显示取色区域、色相条与当前颜色预览，不显示 HEX、RGB 或 HSL 输入栏。
+默认模式通过画板取色，不提供颜色文本输入框。
 
 <DemoBlock title="自定义颜色：不传 type" :source="colorPickerBasicSource">
   <ColorPickerBasic />
@@ -20,7 +20,7 @@ import colorPickerFixedSource from '../.vitepress/theme/examples/color-picker/Co
 
 ## 固定色板
 
-显式设置 `type="fixed"`，通过 `colors` 指定可选颜色。颜色项可传字符串，或传 `{ name, color }` 为颜色命名；悬浮提示和无障碍标签显示名称，字符串项显示颜色值。不传 `colors` 时使用内置 12 色。选择后关闭色板并返回触发控件，`v-model` 始终输出六位 HEX。
+设置 `type="fixed"` 使用固定色板。选择后关闭色板并将焦点还给触发按钮。
 
 <DemoBlock title="固定色板：type=fixed" :source="colorPickerFixedSource">
   <ColorPickerFixed />
@@ -34,7 +34,7 @@ import colorPickerFixedSource from '../.vitepress/theme/examples/color-picker/Co
 | --- | --- | --- | --- |
 | modelValue | 当前颜色，支持三位/六位 HEX 或 rgb(r, g, b)，更新时输出六位 HEX | string | #000000 |
 | type | 空值为自定义颜色；fixed 为固定色板 | '' / fixed | '' |
-| colors | 固定色板颜色，仅 fixed 模式生效；对象项的 name 用于提示文字，color 为颜色值 | Array&lt;string &#124; { name: string; color: string }&gt; | 内置 12 色 |
+| colors | 固定色板颜色。对象项的 `name` 用于悬浮提示和无障碍标签 | Array&lt;string &#124; { name: string; color: string }&gt; | 内置 12 色 |
 | fallback | 当前值无效时的显示颜色；自身无效时使用白色 | string | #ffffff |
 | size | 控件直径与 [Input 的单行高度](/components/input#尺寸) 一致 | small / default / large | default |
 | disabled | 是否禁用 | boolean | false |
@@ -56,7 +56,7 @@ import colorPickerFixedSource from '../.vitepress/theme/examples/color-picker/Co
 | focus(options?) | 聚焦颜色选择控件 |
 | inputRef | 颜色选择触发按钮引用 |
 
-组件只处理不透明颜色。画板可拖动饱和度/明度区域并调整色相条，取色期间更新 v-model；Tab 可依次聚焦饱和度、明度、色相滑块，方向键调整数值。固定色板支持 Tab 聚焦色块、Enter / Space 选择。两种模式均支持 Escape 关闭并返回触发按钮、点击外部关闭；关闭画板保留已选颜色。
+只支持不透明颜色。画板支持 Tab 聚焦滑块和方向键调色，固定色板支持 Tab 聚焦色块和 Enter / Space 选色。按 Escape 关闭并返回触发按钮，点击外部也可关闭。关闭画板保留已选颜色。
 
 ## ColorSwatch API
 

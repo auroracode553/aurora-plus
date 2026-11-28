@@ -6,8 +6,6 @@ import exampleSource from '../.vitepress/theme/examples/avatar/AvatarBasic.vue?d
 
 # Avatar 头像
 
-`AuAvatar` 展示图片头像、姓名缩写或自定义内容。姓名缩写使用主题语义色，颜色随姓名保持稳定。
-
 ## 基础用法
 
 <DemoBlock :source="exampleSource">

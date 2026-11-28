@@ -6,15 +6,13 @@ import aboutOverviewSource from '../.vitepress/theme/examples/about-dialog/About
 
 # AboutDialog 关于对话框
 
-展示应用名称、图标、版本、作者、更新日志与可展开的详情。信息由属性传入，详情显隐由 `v-model:details-visible` 控制。
+展示应用信息、更新日志和可展开的详情。
 
 ## 应用信息与版本日志
 
 <DemoBlock title="关于应用" :source="aboutOverviewSource">
   <AboutOverview />
 </DemoBlock>
-
-日志原文的展示规则与 [UpdateDialog 更新说明](./update-dialog#更新日志) 一致，也支持纯文本分组数组。详情值按文本展示；需要自定义内容时使用 `details` 插槽。
 
 ## AboutDialog API
 
@@ -33,7 +31,7 @@ import aboutOverviewSource from '../.vitepress/theme/examples/about-dialog/About
 | author | 作者或团队名称 | string | '' |
 | authorUrl | 作者链接，默认在新窗口打开 | string | '' |
 | copyright | 版权信息 | string | '' |
-| releaseNotes | 日志原文或更新说明数组，类型同 UpdateDialog | string / array | [] |
+| releaseNotes | 日志原文或更新说明数组。见 [更新日志格式](./update-dialog#更新日志) | string / array | [] |
 | showReleaseNotes | 空日志时仍显示更新说明区域 | boolean | false |
 | releaseNotesTitle | 更新说明标题 | string | 当前版本更新 |
 | emptyNotesText | 空日志提示 | string | 暂无更新说明 |
@@ -43,7 +41,7 @@ import aboutOverviewSource from '../.vitepress/theme/examples/about-dialog/About
 | detailsButtonText | 详情按钮文案 | string | 详细信息… |
 | closeText | 底部关闭按钮文案 | string | 关闭 |
 
-其余 `AuDialog` 属性同样适用，例如 `append-to-body`、`lock-scroll`、`show-close`、`close-on-press-escape`、`max-height` 与 `z-index`。
+也可传入 [Dialog 属性](./dialog#attributes)。
 
 ### AboutInfoGroup
 
@@ -74,7 +72,7 @@ import aboutOverviewSource from '../.vitepress/theme/examples/about-dialog/About
 | close | 关闭窗口 | reason: string |
 | closed | 关闭过渡完成 | — |
 
-详情按钮不会自行更改 `detailsVisible`；通过 `v-model:details-visible` 接收显隐变化。底部关闭按钮的原因为 `dismiss`，其余关闭原因沿用 `AuDialog`。
+通过 `v-model:details-visible` 回写详情显隐。底部按钮发出 `dismiss` 关闭原因，其余原因沿用 `AuDialog`。
 
 ### Slots
 
@@ -84,7 +82,7 @@ import aboutOverviewSource from '../.vitepress/theme/examples/about-dialog/About
 | heading | { appName, version, platform } | 替换应用名称、平台与版本区域 |
 | credit | { author, authorUrl } | 替换署名区域 |
 | release-notes | { version, notes } | 替换更新说明正文 |
-| details | { groups } | 替换详情区域 |
+| details | { groups } | 替换默认以纯文本展示的详情 |
 | default | — | 补充正文 |
 | footer | { close, detailsVisible, toggleDetails } | 替换底部操作区 |
 

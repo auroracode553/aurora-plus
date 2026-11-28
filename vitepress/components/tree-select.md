@@ -6,7 +6,7 @@ import treeSelectBasicSource from '../.vitepress/theme/examples/tree-select/Tree
 
 # TreeSelect 树形选择
 
-`AuTreeSelect` 在紧凑输入框中选择单个层级节点。
+从嵌套数据中选择单个节点。
 
 ## 基础用法
 

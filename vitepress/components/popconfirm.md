@@ -6,7 +6,7 @@ import popconfirmBasicSource from '../.vitepress/theme/examples/popconfirm/Popco
 
 # Popconfirm 气泡确认框
 
-`AuPopconfirm` 在操作触发点附近进行轻量确认，适合删除、覆盖等需要防误触但不需要完整对话框的动作。
+在触发器旁弹出确认气泡。
 
 ## 基础用法
 

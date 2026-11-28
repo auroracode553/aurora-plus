@@ -6,7 +6,7 @@ import menuListBasicSource from '../.vitepress/theme/examples/menu-list/MenuList
 
 # MenuList 菜单列表
 
-`AuMenuList` 与 `AuMenuListItem` 用于苹果式分组菜单、设置入口和带尾部控件的配置行。
+分组菜单与设置列表，支持在菜单项尾部放置控件。
 
 ## 基础用法
 

@@ -10,10 +10,6 @@ import buttonIconsSource from '../.vitepress/theme/examples/button/ButtonIcons.v
 
 # Button 按钮
 
-常用的操作触发器。
-
-按钮仅提供默认大小，普通按钮高 32px，menu 类型高 26px。
-
 ## 基础用法
 
 <DemoBlock
@@ -24,8 +20,6 @@ import buttonIconsSource from '../.vitepress/theme/examples/button/ButtonIcons.v
 </DemoBlock>
 
 ## 图标按钮
-
-只有图标的按钮保持 32×32px，`circle` 使用圆形轮廓；menu 类型为 26×26px。图标按钮不会被同行输入框挤压变形。
 
 <DemoBlock :source="buttonIconsSource">
   <ButtonIcons />

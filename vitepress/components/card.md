@@ -1,7 +1,5 @@
 <script setup>
 import DemoBlock from '../.vitepress/theme/components/DemoBlock.vue';
-import CardBasic from '../.vitepress/theme/examples/card/CardBasic.vue';
-import cardBasicSource from '../.vitepress/theme/examples/card/CardBasic.vue?demo-source';
 import CardVariants from '../.vitepress/theme/examples/card/CardVariants.vue';
 import cardVariantsSource from '../.vitepress/theme/examples/card/CardVariants.vue?demo-source';
 import CardInteractive from '../.vitepress/theme/examples/card/CardInteractive.vue';
@@ -9,19 +7,6 @@ import cardInteractiveSource from '../.vitepress/theme/examples/card/CardInterac
 </script>
 
 # Card 卡片
-
-`AuCard` 是内容容器组件，提供主题表面、圆角、可选边框/阴影和内边距，背景不作模糊处理。
-
-## 基础用法
-
-不传 `type` 时使用 `default` 类型。
-
-<DemoBlock
-  title="空卡片容器"
-  :source="cardBasicSource"
->
-  <CardBasic />
-</DemoBlock>
 
 ## 类型
 
@@ -34,7 +19,7 @@ import cardInteractiveSource from '../.vitepress/theme/examples/card/CardInterac
 
 ## 可交互卡片
 
-使用 `hoverable` 开启轻微悬停抬升。操作型卡片可通过 `tag="button"` 使用按钮元素。
+使用 `tag="button"` 将卡片作为按钮。
 
 <DemoBlock :source="cardInteractiveSource">
   <CardInteractive />

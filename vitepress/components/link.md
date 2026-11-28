@@ -6,8 +6,6 @@ import linkBasicSource from '../.vitepress/theme/examples/link/LinkBasic.vue?dem
 
 # Link 文字链接
 
-用于页面跳转、打开外部资源或触发与导航含义一致的轻量交互。
-
 ## 基础用法
 
 <DemoBlock

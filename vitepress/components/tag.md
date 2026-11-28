@@ -6,15 +6,11 @@ import exampleSource from '../.vitepress/theme/examples/tag/TagBasic.vue?demo-so
 
 # Tag 标签
 
-`AuTag` 用于状态、分类和可移除条目的紧凑文字标签。
-
 ## 基础用法
 
 <DemoBlock :source="exampleSource">
   <TagBasic />
 </DemoBlock>
-
-`close` 只通知调用方，由调用方控制标签是否移除。
 
 ## Tag API
 
@@ -31,7 +27,7 @@ import exampleSource from '../.vitepress/theme/examples/tag/TagBasic.vue?demo-so
 
 | 事件名 | 说明 | 参数 |
 | --- | --- | --- |
-| close | 点击关闭按钮 | (event) |
+| close | 点击关闭按钮，由调用方移除标签 | (event) |
 
 ### Slots
 

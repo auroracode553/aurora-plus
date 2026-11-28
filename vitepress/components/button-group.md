@@ -10,9 +10,7 @@ import buttonGroupFloatingSource from '../.vitepress/theme/examples/button-group
 
 # ButtonGroup 按钮组
 
-`AuButtonGroup` 将一组相关操作组织成统一的操作单元。
-
-连体与悬浮控制组使用同心胶囊轮廓，图标操作项在 small / default / large 下为 24 / 28 / 40px，图标为 14 / 16 / 20px。悬浮组从外轮廓到操作项保留 4px 内缩；连体组为 3px。选中项通过柔和的胶囊底面和文字强调色表达状态。
+使用 `AuButtonGroupItem` 声明组内按钮，通过 `selected` 标记选中项。
 
 ## 连体按钮组
 
