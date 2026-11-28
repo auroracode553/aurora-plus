@@ -5,12 +5,13 @@
   top: calc(100% + 4px);
   left: 0;
   z-index: 1;
+  border-radius: 10px;
 }
 
 .au-menu-bar-panel__item {
   min-height: 28px;
   padding: 0 8px;
-  border-radius: var(--au-radius-control);
+  border-radius: 5px;
   &:focus-visible:not(:disabled) {
     outline: 2px solid color-mix(in srgb, var(--au-color-primary) 40%, transparent);
     outline-offset: -2px;
