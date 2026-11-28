@@ -11,21 +11,21 @@
     </div>
 
     <div class="au-doc-row">
-      <AuButton type="primary" plain>朴素按钮</AuButton>
-      <AuButton type="success" round>圆角按钮</AuButton>
       <AuButton :icon="IconX">带图标</AuButton>
-      <AuButton :icon="IconX" circle />
+      <AuButton :icon="IconX" circle aria-label="关闭" />
       <AuButton disabled>禁用按钮</AuButton>
-      <AuButton type="primary" :loading="saving" @click="saving = !saving">
-        {{ saving ? '处理中' : '开始处理' }}
+    </div>
+
+    <div class="au-doc-row">
+      <AuButton type="primary" :loading="loading" :progress="progress" @click="startLoading">
+        加载进度 {{ progress }}%
       </AuButton>
-      <AuButton v-if="saving" @click="saving = false">重置加载状态</AuButton>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { AuButton } from 'aurora-plus';
 import { IconX } from 'aurora-plus/icons';
 
@@ -38,5 +38,33 @@ const buttonTypes = [
   { type: 'info', label: '信息按钮' },
 ];
 
-const saving = ref(false);
+const batches = [
+  ['Button', 'Icon'],
+  ['Input', 'Select', 'Checkbox'],
+  ['Table', 'VirtualList'],
+  ['Progress', 'Dialog', 'Tabs'],
+];
+const totalItems = batches.flat().length;
+const loading = ref(false);
+const loadedItems = ref([]);
+const progress = computed(() => Math.round(loadedItems.value.length / totalItems * 100));
+let batchTimer;
+
+function receiveBatch(index) {
+  if (index === batches.length) {
+    loading.value = false;
+    return;
+  }
+  loadedItems.value.push(...batches[index]);
+  batchTimer = globalThis.setTimeout(() => receiveBatch(index + 1), 500);
+}
+
+function startLoading() {
+  if (loading.value) return;
+  loading.value = true;
+  loadedItems.value = [];
+  batchTimer = globalThis.setTimeout(() => receiveBatch(0), 500);
+}
+
+onBeforeUnmount(() => globalThis.clearTimeout(batchTimer));
 </script>

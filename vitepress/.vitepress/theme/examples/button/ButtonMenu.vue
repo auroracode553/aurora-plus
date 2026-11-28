@@ -3,6 +3,7 @@
     <AuButton
       :icon="action.icon"
       type="menu"
+      :aria-label="action.label"
       :selected="activeAction === action.value"
       :selected-color="action.color"
       @click="activeAction = action.value"
@@ -12,10 +13,6 @@
       orientation="vertical"
     />
   </template>
-
-  <p class="button-menu-demo__hint">
-    每个选项通过 <code>selected-color</code> 传入 <code>rgb()</code>、<code>rgba()</code> 等颜色值，选中背景由组件自动生成。
-  </p>
 </template>
 
 <script setup>
@@ -37,12 +34,3 @@ const actions = [
   { value: 'top', label: '回到顶部', icon: IconArrowUp, color: '#2f9e72' },
 ];
 </script>
-
-<style scoped>
-.button-menu-demo__hint {
-  margin: 8px 0 0;
-  color: var(--au-color-text-secondary);
-  font-size: var(--au-font-size-small);
-  line-height: 1.6;
-}
-</style>

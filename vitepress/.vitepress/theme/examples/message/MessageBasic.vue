@@ -5,7 +5,6 @@
         v-for="example in messageExamples"
         :key="example.label"
         :type="example.buttonType"
-        :plain="example.buttonType !== 'default'"
         @click="showMessage(example)"
       >
         {{ example.label }}

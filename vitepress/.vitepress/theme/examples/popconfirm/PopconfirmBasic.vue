@@ -2,7 +2,7 @@
   <div class="popconfirm-demo">
     <AuPopconfirm title="删除后无法恢复，仍要继续吗？" confirm-button-type="danger" @confirm="handleConfirm">
       <template #reference>
-        <AuButton type="danger" plain>删除记录</AuButton>
+        <AuButton type="danger">删除记录</AuButton>
       </template>
     </AuPopconfirm>
     <span>{{ result }}</span>

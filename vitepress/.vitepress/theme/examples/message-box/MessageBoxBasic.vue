@@ -5,7 +5,6 @@
         v-for="action in confirmActions"
         :key="action.id"
         :type="action.buttonType"
-        :plain="action.buttonType === 'danger'"
         @click="openConfirm(action)"
       >
         {{ action.label }}

@@ -5,13 +5,17 @@
     :type="nativeType"
     :disabled="disabled || loading"
     v-bind="$attrs"
+    :aria-busy="loading || $attrs['aria-busy']"
     :style="buttonStyle"
     @click="handleClick"
   >
-    <slot v-if="loading" name="loading">
-      <AuLoadingSpinner class="au-button__loading-icon" color="currentColor" />
-    </slot>
-    <slot v-else name="icon">
+    <span
+      v-if="hasProgress"
+      class="au-button__progress-fill"
+      :style="{ width: `${progressPercent}%` }"
+      aria-hidden="true"
+    />
+    <slot name="icon">
       <AuIcon v-if="icon" class="au-button__icon" :icon="icon" />
     </slot>
     <span v-if="$slots.default" class="au-button__content au-truncate"><slot></slot></span>
@@ -21,7 +25,6 @@
 <script setup>
 import { computed, useSlots } from 'vue';
 import { AuIcon } from '../icon/index.js';
-import AuLoadingSpinner from '../loading/AuLoadingSpinner.vue';
 
 defineOptions({ inheritAttrs: false });
 
@@ -40,25 +43,29 @@ const props = defineProps({
   },
   /** Tabler Icons Vue 组件，传入组件本身而不是字符串名称。 */
   icon: { type: [Object, Function], default: null },
-  plain: { type: Boolean, default: false },
-  round: { type: Boolean, default: false },
   circle: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
   loading: { type: Boolean, default: false },
+  progress: { type: Number, default: null },
 });
 
 const emit = defineEmits(['click']);
 const slots = useSlots();
 
 const isSelected = computed(() => Boolean(props.selected));
+const hasDisabledAppearance = computed(() => props.disabled && !props.loading);
+const progressPercent = computed(() => (
+  Number.isFinite(props.progress) ? Math.min(100, Math.max(0, props.progress)) : null
+));
+const hasProgress = computed(() => props.loading && progressPercent.value !== null);
 
 const isIconOnly = computed(() => {
-  return !slots.default && Boolean(props.icon || slots.icon || props.loading);
+  return !slots.default && Boolean(props.icon || slots.icon);
 });
 
 const buttonStyle = computed(() => {
   const color = String(props.selectedColor || '').trim();
-  if (props.type !== 'menu' || !isSelected.value || !color || props.disabled || props.loading) {
+  if (props.type !== 'menu' || !isSelected.value || !color || hasDisabledAppearance.value) {
     return undefined;
   }
 
@@ -69,14 +76,13 @@ const buttonStyle = computed(() => {
 const buttonClasses = computed(() => [
   `au-button--${props.type}`,
   {
-    'is-plain': props.plain,
-    'is-round': props.round,
     'is-circle': props.circle,
     'is-icon-only': isIconOnly.value,
     'is-selected': isSelected.value,
-    'is-disabled': props.disabled,
+    'is-disabled': hasDisabledAppearance.value,
     'is-loading': props.loading,
-    'au-disabled': props.disabled,
+    'has-progress': hasProgress.value,
+    'au-disabled': hasDisabledAppearance.value,
   },
 ]);
 

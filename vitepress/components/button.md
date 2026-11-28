@@ -12,6 +12,8 @@ import buttonIconsSource from '../.vitepress/theme/examples/button/ButtonIcons.v
 
 ## 基础用法
 
+点击底部的「加载进度」查看分批载入示例数据的进度。
+
 <DemoBlock
   title="类型与状态"
   :source="buttonBasicSource"
@@ -44,11 +46,10 @@ import buttonIconsSource from '../.vitepress/theme/examples/button/ButtonIcons.v
 | selectedColor | menu 类型的选中颜色，背景由组件自动生成 | string | 十六进制、rgb()、rgba() 等颜色值 | '' |
 | nativeType | 原生 button 的 type | string | button / submit / reset | button |
 | icon | 图标组件 | Component | — | null |
-| plain | 是否使用朴素样式 | boolean | — | false |
-| round | 是否使用胶囊圆角 | boolean | — | false |
 | circle | 是否为圆形图标按钮 | boolean | — | false |
 | disabled | 是否禁用 | boolean | — | false |
-| loading | 是否显示加载状态；开启时按钮不可点击 | boolean | — | false |
+| loading | 加载期间禁用按钮 | boolean | — | false |
+| progress | `loading` 时按实际百分比从左向右填充。省略时只显示静态加载态 | number / null | 0–100 | null |
 
 ### Events
 
@@ -62,4 +63,3 @@ import buttonIconsSource from '../.vitepress/theme/examples/button/ButtonIcons.v
 | --- | --- |
 | default | 按钮文字或其他内容 |
 | icon | 覆盖 icon 属性对应的默认图标 |
-| loading | 覆盖加载状态的默认旋转图标 |

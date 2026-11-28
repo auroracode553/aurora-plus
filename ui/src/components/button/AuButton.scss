@@ -33,20 +33,16 @@
   @include motion.control;
 }
 
-.au-button:hover:not(.is-disabled) {
+.au-button:hover:not(:disabled) {
   border-color: color-mix(in srgb, var(--au-color-primary) 42%, transparent);
   color: var(--au-color-primary);
   background: var(--au-surface-background);
 }
 
-.au-button:active:not(.is-disabled) {
+.au-button:active:not(:disabled) {
   border-color: color-mix(in srgb, var(--au-color-primary) 58%, transparent);
   color: var(--au-color-primary);
   background: var(--au-surface-background);
-}
-
-.au-button.is-round {
-  border-radius: var(--au-radius-pill);
 }
 
 .au-button:is(.is-circle, .is-icon-only) {
@@ -68,8 +64,7 @@
   z-index: 1;
 }
 
-.au-button__icon,
-.au-button__loading-icon {
+.au-button__icon {
   position: relative;
   z-index: 1;
   flex: none;
@@ -81,26 +76,16 @@
     color: #ffffff;
     background: config.surface-background($color);
 
-    &:hover:not(.is-disabled) {
+    &:hover:not(:disabled) {
       border-color: $color;
       color: #ffffff;
       background: config.surface-background($color);
     }
 
-    &:active:not(.is-disabled) {
+    &:active:not(:disabled) {
       border-color: $color;
       color: #ffffff;
       background: config.surface-background($color);
-    }
-
-    &.is-plain {
-      border-color: color-mix(in srgb, $color 35%, transparent);
-      color: $color;
-      background: color-mix(in srgb, $color 12%, var(--au-surface-background));
-
-      &:hover:not(.is-disabled) {
-        background: $color;
-      }
     }
   }
 }
@@ -127,13 +112,13 @@
     border-radius: var(--au-radius-compact);
   }
 
-  &:hover:not(.is-disabled) {
+  &:hover:not(:disabled) {
     color: var(--au-color-text-primary);
     background: color-mix(in srgb, currentColor 7%, transparent);
     box-shadow: none;
   }
 
-  &:active:not(.is-disabled) {
+  &:active:not(:disabled) {
     border-color: transparent;
     color: var(--au-color-text-primary);
     @include interaction.pressed;
@@ -147,11 +132,11 @@
     background: color-mix(in srgb, currentColor 13%, transparent);
     box-shadow: none;
 
-    &:hover:not(.is-disabled) {
+    &:hover:not(:disabled) {
       background: color-mix(in srgb, currentColor 16%, transparent);
     }
 
-    &:active:not(.is-disabled) {
+    &:active:not(:disabled) {
       border-color: color-mix(in srgb, currentColor 24%, transparent);
       background: color-mix(in srgb, currentColor 20%, transparent);
     }
@@ -176,4 +161,25 @@
   background: var(--au-color-background-subtle);
   box-shadow: none;
 }
-.au-button.is-loading { cursor: progress; }
+
+.au-button.is-loading {
+  isolation: isolate;
+  cursor: progress;
+
+  &:not(.has-progress)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: rgb(0 0 0 / 12%);
+  }
+}
+
+.au-button__progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(0 0 0 / 5%), rgb(0 0 0 / 22%));
+}
