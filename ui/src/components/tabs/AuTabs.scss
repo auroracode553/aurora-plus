@@ -104,3 +104,13 @@
 @media (max-width: 640px) {
   .au-tabs.is-default .au-tabs__tab { padding-inline: 4px; }
 }
+
+.au-tabs-connected {
+  width: fit-content;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &.is-fill { width: 100%; }
+}
+
+.au-tabs-connected.is-fill .au-tabs-connected__tab { flex: 1 1 0; }

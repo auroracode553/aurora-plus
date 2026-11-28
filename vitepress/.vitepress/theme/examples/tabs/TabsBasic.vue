@@ -17,6 +17,13 @@
       </div>
     </section>
     <section class="tabs-demo__group">
+      <h4>Connected 连体式</h4>
+      <AuTabs v-model="accountMode" :items="accountTabs" type="connected" aria-label="表单类型" />
+      <div class="tabs-demo__panel">
+        <strong>{{ accountMode === 'login' ? '账号登录' : '注册申请' }}</strong>
+      </div>
+    </section>
+    <section class="tabs-demo__group">
       <h4>等宽与自定义值字段</h4>
       <p>两种外观共用数字值，明细项禁用。</p>
       <AuTabs v-model="filledTab" :items="keyedTabs" value-key="id" type="default" fill
@@ -64,6 +71,12 @@ const content = {
   outline: { title: '大纲', description: '按标题层级浏览当前文档。' },
 };
 const activeContent = computed(() => content[activeTab.value]);
+
+const accountMode = ref('login');
+const accountTabs = [
+  { value: 'login', label: '账号登录' },
+  { value: 'register', label: '注册申请' },
+];
 
 const filledTab = ref(10);
 const keyedTabs = [

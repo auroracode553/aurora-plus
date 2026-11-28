@@ -9,7 +9,7 @@ import tabsBasicSource from '../.vitepress/theme/examples/tabs/TabsBasic.vue?dem
 ## 基础用法
 
 <DemoBlock
-  title="默认分段式与 Simple 简约式"
+  title="默认分段式、简约式与连体式"
   :source="tabsBasicSource"
 >
   <TabsBasic />
@@ -24,7 +24,7 @@ import tabsBasicSource from '../.vitepress/theme/examples/tabs/TabsBasic.vue?dem
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | modelValue | 当前标签值 | string \| number | '' |
-| type | 外观类型；`default` 为分段式，`simple` 为简约式 | 'default' \| 'simple' | default |
+| type | `default` 分段式、`simple` 简约式、`connected` 连体式 | 'default' \| 'simple' \| 'connected' | default |
 | items | 标签数组，支持 value、label、title、disabled | Array | [] |
 | valueKey | 标签值字段名 | string | value |
 | fill | 标签按钮等宽填满容器；分段式选中表面随按钮宽度，简约式下划线保持文字宽度 | boolean | false |

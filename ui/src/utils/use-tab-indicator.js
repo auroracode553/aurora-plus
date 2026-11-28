@@ -26,13 +26,13 @@ export function useTabIndicator(root, { target, dependencies, geometry }) {
 
   function observe() {
     observer?.disconnect();
-    if (!root.value || !observer) return;
+    if (!root.value || typeof ResizeObserver === 'undefined') return;
+    observer ??= new ResizeObserver(() => sync());
     observer.observe(root.value);
     root.value.querySelectorAll('button, [data-au-indicator-target]').forEach((element) => observer.observe(element));
   }
 
   onMounted(() => {
-    if (typeof ResizeObserver !== 'undefined') observer = new ResizeObserver(() => sync());
     observe();
     sync();
   });
