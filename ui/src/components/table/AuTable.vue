@@ -1,7 +1,7 @@
 <template>
   <div
     ref="rootRef"
-    class="au-table au-component au-motion-state"
+    class="au-table au au-motion-state"
     :class="{ 'au-surface-frame': border, 'has-border': border, 'is-striped': stripe, 'is-loading': loading, 'is-auto-height': autoHeight, 'has-horizontal-overflow': hasHorizontalOverflow, 'au-hover-scrollbars': showScroll }"
     :style="{ width: formatSize(width), height: autoHeight ? 'auto' : formatSize(height) }"
   >

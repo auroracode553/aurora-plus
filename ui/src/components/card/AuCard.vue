@@ -1,7 +1,7 @@
 <template>
   <component
     :is="tag"
-    class="au-card au-component au-surface au-surface--base au-motion-state"
+    class="au-card au au-surface au-surface--base au-motion-state"
     :class="[
       typeClass,
       `has-${padding}-padding`,

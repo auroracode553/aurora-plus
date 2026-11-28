@@ -35,7 +35,7 @@ const marks = computed(() => {
 </script>
 
 <template>
-  <div class="au-progress au-component au-motion-state" :class="[`au-progress--${type}`, { 'is-animated': animated }]" :style="{ color }">
+  <div class="au-progress au au-motion-state" :class="[`au-progress--${type}`, { 'is-animated': animated }]" :style="{ color }">
     <template v-if="type === 'line'">
       <div class="au-progress__track" :style="{ height: `${stroke}px` }"><div class="au-progress__fill" :style="{ transform: `scaleX(${displayed / 100})` }" /></div>
       <span v-if="showText" class="au-progress__text"><slot :percentage="percentage">{{ text }}</slot></span>

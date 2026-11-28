@@ -1,6 +1,6 @@
 <template>
   <span
-    class="au-divider au-component au-motion-state"
+    class="au-divider au au-motion-state"
     :class="[`is-${orientation}`, group ? `is-group-${group.size.value}` : '']"
   ></span>
 </template>

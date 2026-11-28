@@ -3,14 +3,14 @@
     <Transition name="au-dialog-fade" @after-enter="handleAfterEnter" @after-leave="handleAfterLeave">
       <div
         v-if="visible"
-        class="au-dialog__overlay au-motion-popover au-overscroll-contain"
+        class="au-dialog__overlay au au-motion-popover au-overscroll-contain"
         :class="{ 'is-modal': modal }"
         :style="overlayStyle"
         @mousedown.self="handleOverlayClick"
       >
         <section
           ref="dialogRef"
-          class="au-dialog au-component au-surface au-depth-overlay au-motion-panel au-overlay-surface au-motion-state"
+          class="au-dialog au au-surface au-depth-overlay au-motion-panel au-overlay-surface au-motion-state"
           :style="dialogStyle"
           tabindex="-1"
           @mousedown.stop

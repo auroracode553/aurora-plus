@@ -38,7 +38,7 @@
   background: var(--au-surface-background-subtle);
 }
 
-.au-button-group.au-component.is-inverse {
+.au-button-group.au.is-inverse {
   border-color: rgb(255 255 255 / 12%);
   @include surfaces.inverse;
 }
@@ -48,7 +48,7 @@
     @include surfaces.opaque-surface;
   }
 
-  .au-button-group.au-component.is-inverse {
+  .au-button-group.au.is-inverse {
     background: rgb(48 49 51);
   }
 }

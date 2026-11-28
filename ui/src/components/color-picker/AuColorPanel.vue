@@ -1,5 +1,5 @@
 <template>
-  <div class="au-color-panel">
+  <div class="au-color-panel au">
     <div class="au-color-panel__plane" :style="{ backgroundColor: hueColor }"
       role="group" aria-label="饱和度与明度画板" :class="{ 'is-disabled': disabled }"
       @pointerdown="startDrag" @pointermove="moveDrag" @pointerup="finishDrag"

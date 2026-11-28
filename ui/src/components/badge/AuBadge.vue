@@ -1,5 +1,5 @@
 <template>
-  <span class="au-badge au-component au-motion-state" :class="{ 'has-content': hasDefaultSlot }">
+  <span class="au-badge au au-motion-state" :class="{ 'has-content': hasDefaultSlot }">
     <slot />
     <Transition name="au-badge-pop">
       <span

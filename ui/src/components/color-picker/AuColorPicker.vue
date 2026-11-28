@@ -2,7 +2,7 @@
   <AuPopover ref="popoverRef" :disabled="disabled" placement="bottom-start"
     @open="expanded = true" @close="expanded = false">
     <template #trigger>
-      <button ref="inputRef" class="au-color-picker au-component au-motion-state"
+      <button ref="inputRef" class="au-color-picker au au-motion-state"
         :class="[`is-${size}`, { 'is-disabled': disabled }, $attrs.class]" :style="$attrs.style"
         v-bind="getControlAttrs()" type="button" :disabled="disabled" aria-haspopup="dialog"
         :aria-expanded="expanded"

@@ -1,6 +1,6 @@
 <template>
   <span
-    class="au-icon au-component au-inline-center au-motion-state"
+    class="au-icon au au-inline-center au-motion-state"
     :style="iconStyle"
     v-bind="$attrs"
   >

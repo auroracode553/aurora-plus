@@ -12,5 +12,5 @@ const { name, hooks } = useTransitionHooks(props, emit, true);
 </script>
 
 <template>
-  <TransitionGroup class="au-motion-list" :tag="tag" :name="name" :css="animated" :move-class="animated ? 'au-motion-list-move' : 'au-motion-list-static'" :appear="appear" v-bind="hooks"><slot /></TransitionGroup>
+  <TransitionGroup class="au-motion-list au" :tag="tag" :name="name" :css="animated" :move-class="animated ? 'au-motion-list-move' : 'au-motion-list-static'" :appear="appear" v-bind="hooks"><slot /></TransitionGroup>
 </template>

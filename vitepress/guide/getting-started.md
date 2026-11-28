@@ -19,6 +19,8 @@ createApp(App).use(AuroraPlus).mount('#app');
 
 完整安装后，可以直接在模板中使用 `AuButton` 等组件，并通过 `$message`、`$messageBox` 和 `$confirm` 调用反馈服务。
 
+组件通过公共根节点类 `au` 统一关闭浏览器原生触摸高亮，内部元素继承该设置；独立浮层使用自身的公共根节点。触屏操作保留组件原有的按压、选中和焦点反馈。
+
 ## 按需导入
 
 ```vue

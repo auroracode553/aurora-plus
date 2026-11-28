@@ -1,7 +1,7 @@
 <template>
   <button
     ref="root"
-    class="au-switch au-component au-choice-control au-control-reset au-motion-state"
+    class="au-switch au au-choice-control au-control-reset au-motion-state"
     :class="[
       `is-${size}`,
       {

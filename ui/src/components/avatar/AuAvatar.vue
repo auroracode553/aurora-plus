@@ -31,7 +31,7 @@ function handleError(event) { failed.value = true; emit('error', event); }
 </script>
 
 <template>
-  <span class="au-avatar au-component au-motion-state" :class="`au-avatar--${shape}`" :style="{ width: `${dimension}px`, height: `${dimension}px`, fontSize: `${Math.round(dimension * 0.36)}px`, color: tint }">
+  <span class="au-avatar au au-motion-state" :class="`au-avatar--${shape}`" :style="{ width: `${dimension}px`, height: `${dimension}px`, fontSize: `${Math.round(dimension * 0.36)}px`, color: tint }">
     <Transition name="au-motion-fade" mode="out-in">
       <img v-if="src && !failed" :key="src" class="au-avatar__image" :src="src" :alt="alt || name" @error="handleError" />
       <span v-else key="fallback" class="au-avatar__fallback"><slot>{{ initials }}</slot></span>

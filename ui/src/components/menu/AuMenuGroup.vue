@@ -1,6 +1,6 @@
 <template>
   <li
-    class="au-menu-group au-component au-list-reset au-motion-state"
+    class="au-menu-group au au-list-reset au-motion-state"
     :class="[`is-${menuMode}`, { 'is-collapsed': collapsed, 'is-spaced': spaced }]"
   >
     <span class="au-menu-group__label au-truncate"><slot>{{ label }}</slot></span>

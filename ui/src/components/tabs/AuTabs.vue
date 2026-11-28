@@ -1,8 +1,8 @@
 <template>
   <div
     ref="tabsRef"
-    class="au-tabs au-component au-motion-state"
-    :class="{ 'is-fill': fill }"
+    class="au-tabs au au-motion-state"
+    :class="[`is-${type}`, { 'is-fill': fill }]"
     @keydown="handleKeydown"
   >
     <span class="au-tabs__indicator" :class="{ 'is-animated': animated }" :style="indicatorStyle" />
@@ -32,16 +32,20 @@ const props = defineProps({
   modelValue: { type: [String, Number], default: '' },
   items: { type: Array, default: () => [] },
   valueKey: { type: String, default: 'value' },
+  type: { type: String, default: 'default', validator: value => ['default', 'simple'].includes(value) },
   fill: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['update:modelValue', 'change', 'select']);
 const tabsRef = ref(null);
 const { style: indicatorStyle, animated } = useSlidingIndicator(tabsRef, {
-  target: () => tabsRef.value?.querySelector('.au-tabs__tab.is-active .au-tabs__label'),
-  dependencies: [() => props.modelValue, () => props.items, () => props.valueKey, () => props.fill],
-  // 横线与文字容器分离，避免贴住字形下缘。
-  geometry: ({ x, y, width, height }) => ({ x, y: y + height + 1, width, height: 2 }),
+  target: () => tabsRef.value?.querySelector(props.type === 'simple'
+    ? '.au-tabs__tab.is-active .au-tabs__label' : '.au-tabs__tab.is-active'),
+  dependencies: [() => props.modelValue, () => props.items, () => props.valueKey, () => props.fill, () => props.type],
+  layoutKey: () => props.type,
+  // 分段选中层跟随按钮，简约指示线只跟随文字宽度。
+  geometry: ({ x, y, width, height }) => props.type === 'simple'
+    ? { x, y: y + height + 1, width, height: 2 } : { x, y, width, height },
 });
 
 function resolveValue(item) {

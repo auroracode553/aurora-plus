@@ -10,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="au-empty au-component au-motion-state au-motion-reveal" :class="`au-empty--${size}`">
+  <div class="au-empty au au-motion-state au-motion-reveal" :class="`au-empty--${size}`">
     <div class="au-empty__image">
       <slot name="image">
         <AuIcon v-if="icon" :icon="icon" :size="24" />

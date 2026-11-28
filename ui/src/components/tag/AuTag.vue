@@ -9,7 +9,7 @@ const emit = defineEmits(['close']);
 </script>
 
 <template>
-  <span class="au-tag au-component au-motion-state" :class="[`au-tag--${type}`, `au-tag--${size}`]">
+  <span class="au-tag au au-motion-state" :class="[`au-tag--${type}`, `au-tag--${size}`]">
     <span v-if="dot" class="au-tag__dot" />
     <span class="au-tag__label"><slot /></span>
     <button v-if="closable" type="button" class="au-tag__close au-motion-control" title="关闭" @click.stop="emit('close', $event)">

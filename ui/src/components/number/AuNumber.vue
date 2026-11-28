@@ -15,7 +15,7 @@ const cells = computed(() => numberCells(formatNumberParts(props.value, props)))
 </script>
 
 <template>
-  <span class="au-number au-component au-motion-state" :class="{ 'is-animated': animated }">
+  <span class="au-number au au-motion-state" :class="{ 'is-animated': animated }">
     <span v-for="cell in cells" :key="cell.key" class="au-number__cell" :class="{ 'is-separator': cell.digit === null, 'is-fraction': cell.fraction }">
       <span v-if="cell.digit !== null" class="au-number__strip" :style="{ transform: `translateY(${-(ready || !animated ? cell.digit : 0) * 10}%)` }">
         <span v-for="digit in 10" :key="digit">{{ digit - 1 }}</span>

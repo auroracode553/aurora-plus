@@ -1,5 +1,5 @@
 <template>
-  <div class="au-release-notes">
+  <div class="au-release-notes au">
     <div v-for="(group, index) in groups" :key="index" class="au-release-notes__group">
       <h5 v-if="group.title">{{ group.title }}</h5>
       <div v-if="group.html" class="au-release-notes__markdown" v-html="group.html"></div>

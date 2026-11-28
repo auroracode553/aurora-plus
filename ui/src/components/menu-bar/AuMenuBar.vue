@@ -1,7 +1,7 @@
 <template>
   <nav
     ref="menuBarRef"
-    class="au-menu-bar au-component au-surface au-motion-state"
+    class="au-menu-bar au au-surface au-motion-state"
     :class="{ 'is-draggable': draggable }"
     @contextmenu.prevent
     @keydown="handleKeydown"

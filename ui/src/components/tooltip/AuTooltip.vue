@@ -1,7 +1,7 @@
 <template>
   <span
     ref="triggerRef"
-    class="au-tooltip__trigger au-inline-trigger"
+    class="au-tooltip__trigger au au-inline-trigger"
     :class="{ 'is-fill': fillTrigger }"
     @mouseenter="show"
     @mouseleave="hide"
@@ -17,7 +17,7 @@
       <div
         v-if="visible && hasContent"
         ref="tooltipRef"
-        class="au-tooltip__popper au-component au-surface au-depth-overlay au-motion-popover au-wrap-anywhere au-motion-state"
+        class="au-tooltip__popper au au-surface au-depth-overlay au-motion-popover au-wrap-anywhere au-motion-state"
         :class="`is-${activePlacement}`"
         :style="popperStyle"
       >

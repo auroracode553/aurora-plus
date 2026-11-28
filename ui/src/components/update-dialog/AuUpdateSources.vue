@@ -1,5 +1,5 @@
 <template>
-  <section class="au-update-sources">
+  <section class="au-update-sources au">
     <div class="au-update-sources__heading">
       <h4>更新源</h4>
       <span class="au-update-sources__policy">{{ source ? '仅检查所选源' : '按配置顺序优先选择' }}</span>

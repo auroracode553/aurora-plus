@@ -1,9 +1,9 @@
 <template>
-  <TransitionGroup name="au-message-list" tag="div" class="au-message-host" :style="hostStyle">
+  <TransitionGroup name="au-message-list" tag="div" class="au-message-host au" :style="hostStyle">
     <div
       v-for="item in items"
       :key="item.id"
-      class="au-message au-component au-surface au-depth-overlay au-motion-popover au-wrap-anywhere au-motion-state"
+      class="au-message au au-surface au-depth-overlay au-motion-popover au-wrap-anywhere au-motion-state"
       :class="`au-message--${item.type}`"
       @mouseenter="$emit('pause', item.id)"
       @mouseleave="$emit('resume', item.id)"

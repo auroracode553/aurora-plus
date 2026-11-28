@@ -37,7 +37,7 @@ Aurora Plus 是 Vue 3 通用组件库，npm 包名为 `aurora-plus`。公共 API
 | `AuPopover` | 支持任意内容、自动翻转和视口避让的锚点浮层 |
 | `AuPopconfirm` | 锚定触发元素的轻量确认气泡 |
 | `AuPagination` | 页码折叠、条数切换和跳页导航 |
-| `AuTabs` | 紧凑的受控标签页导航 |
+| `AuTabs` | 受控标签页导航，支持默认分段式与 Simple 简约式 |
 | `AuCard` | 卡片容器，提供表面层级、内容内边距和可选悬停抬升 |
 | `AuSkeleton`、`AuSkeletonItem` | 支持自定义占位模板、重复数量、呼吸动画和延迟显隐的骨架屏 |
 | `AuIcon` | 图标尺寸、颜色与对齐外壳 |

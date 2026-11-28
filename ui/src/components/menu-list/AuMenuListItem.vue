@@ -1,6 +1,6 @@
 <template>
   <li
-    class="au-menu-list-item"
+    class="au-menu-list-item au"
     :class="[
       `is-${density}`,
       {

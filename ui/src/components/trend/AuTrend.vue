@@ -28,7 +28,7 @@ const text = computed(() => {
 </script>
 
 <template>
-  <span class="au-trend au-component au-motion-state" :class="`au-trend--${tone}`" :title="label || undefined">
+  <span class="au-trend au au-motion-state" :class="`au-trend--${tone}`" :title="label || undefined">
     <svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor">
       <path v-if="direction === 'up'" d="M4 1 7 6H1z" />
       <path v-else-if="direction === 'down'" d="M4 7 1 2h6z" />

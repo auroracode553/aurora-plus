@@ -1,13 +1,15 @@
 /* 组件边界内的盒模型与字体；不包含任何具体控件的选择器。 */
-.au-component,
-.au-component::before,
-.au-component::after,
-.au-component *,
-.au-component *::before,
-.au-component *::after {
+.au,
+.au::before,
+.au::after,
+.au *,
+.au *::before,
+.au *::after {
   box-sizing: border-box;
 }
 
-.au-component {
+.au {
   font-family: var(--au-font-family);
+  // 子元素继承该设置，按压反馈仍由组件负责。
+  -webkit-tap-highlight-color: transparent;
 }

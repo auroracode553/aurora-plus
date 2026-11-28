@@ -1,6 +1,6 @@
 <template>
   <span
-    class="au-loading-spinner au-inline-center"
+    class="au-loading-spinner au au-inline-center"
     :class="[`is-${size}`, { 'is-compact': compact }]"
     :style="{ color: color || undefined }"
   >

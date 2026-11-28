@@ -2,12 +2,13 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { getLayoutBox } from './layout-box.js';
 import { createFrameLoop, createSpring, prefersReducedMotion } from './glass/motion.js';
 
-// 根据目标元素的布局坐标同步 Tabs 指示线，组件负责提供几何变换。
-export function useSlidingIndicator(root, { target, dependencies, geometry = (value) => value }) {
+// 根据目标元素的布局坐标同步滑动选中层，组件负责提供几何变换。
+export function useSlidingIndicator(root, { target, dependencies, geometry = (value) => value, layoutKey = () => null }) {
   const style = ref({ opacity: 0 });
   const animated = ref(false);
   const channels = Object.fromEntries(['x', 'y', 'width', 'height'].map((name) => [name, createSpring(0)]));
   let initialized = false;
+  let previousLayout;
   const loop = createFrameLoop((seconds) => {
     let moving = false;
     for (const channel of Object.values(channels)) moving = channel.step(seconds) || moving;
@@ -36,10 +37,14 @@ export function useSlidingIndicator(root, { target, dependencies, geometry = (va
     }
     // 使用布局坐标，避免把按压缩放和祖先变换后的尺寸固化到选中层。
     const box = geometry(getLayoutBox(selected, container));
+    const layout = layoutKey();
+    // 不同外观的指示线和面板使用不同几何，切换时直接定位，避免过渡中遮住文字。
+    const snap = instant || !initialized || layout !== previousLayout || prefersReducedMotion();
+    previousLayout = layout;
     if (instant) animated.value = false;
     for (const [name, channel] of Object.entries(channels)) {
       channel.target = box[name];
-      if (instant || !initialized || prefersReducedMotion()) channel.snap(box[name]);
+      if (snap) channel.snap(box[name]);
     }
     initialized = true;
     paint();

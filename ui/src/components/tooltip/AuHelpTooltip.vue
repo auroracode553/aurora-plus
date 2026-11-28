@@ -2,7 +2,7 @@
   <span
     v-if="hasContent"
     ref="triggerRef"
-    class="au-help-tooltip"
+    class="au-help-tooltip au"
     :class="{ 'is-disabled': disabled || !active }"
     @click.stop="show"
     @mouseleave.capture="keepOpen"

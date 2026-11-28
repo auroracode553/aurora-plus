@@ -1,4 +1,5 @@
 @use '../../theme/mixins/motion';
+@use '../../theme/mixins/surfaces';
 
 .au-tabs {
   position: relative;
@@ -7,22 +8,22 @@
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  gap: 4px;
   color: var(--au-color-text-secondary);
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-inline: contain;
+  isolation: isolate;
 }
 
 .au-tabs__tab {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: 0;
   max-width: 100%;
   min-height: 30px;
-  // 底部 8px 为指示线保留空间，文字与横线保持紧凑间距。
-  padding: 4px 8px 8px;
   font-size: 13px;
   font-weight: var(--au-font-weight-medium);
   line-height: 18px;
@@ -30,15 +31,9 @@
   @include motion.control;
 }
 
-.au-tabs:not(.is-fill) .au-tabs__tab {
-  flex: none;
-}
+.au-tabs:not(.is-fill) .au-tabs__tab { flex: none; }
+.au-tabs.is-fill .au-tabs__tab { flex: 1 1 0; }
 
-.au-tabs.is-fill .au-tabs__tab {
-  flex: 1 1 0;
-}
-
-// 横线以文字容器为定位基准，fill 只分配按钮宽度，不拉伸文字和横线。
 .au-tabs__label {
   position: relative;
   display: flex;
@@ -49,23 +44,63 @@
 
 .au-tabs__indicator {
   position: absolute;
+  z-index: 0;
   top: 0;
   left: 0;
-  height: 2px;
-  border-radius: var(--au-radius-pill);
-  background: var(--au-color-primary);
   pointer-events: none;
 }
 
-.au-tabs__tab:hover:not(:disabled) {
-  color: var(--au-color-text-primary);
+// 默认分段为36px：3px内缩围绕30px按钮，不影响简约类型的既有尺寸。
+.au-tabs.is-default {
+  width: fit-content;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  color: var(--au-color-text-default);
+  background: var(--au-surface-background-subtle);
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+  &.is-fill { width: 100%; }
+
+  .au-tabs__tab {
+    padding: 6px 10px;
+    border-radius: 6px;
+  }
+
+  .au-tabs__indicator {
+    @include surfaces.surface;
+    box-sizing: border-box;
+    border: 1px solid var(--au-color-border-subtle);
+    border-radius: 6px;
+  }
+
+  .au-tabs__tab:hover:not(:disabled, .is-active) {
+    background: var(--au-color-background-hover);
+  }
 }
 
+// Simple保留透明表面和文字宽度下划线，fill只分配按钮空间。
+.au-tabs.is-simple {
+  gap: 4px;
+
+  .au-tabs__tab { padding: 4px 8px 8px; }
+  .au-tabs__indicator {
+    height: 2px;
+    border-radius: var(--au-radius-pill);
+    background: var(--au-color-primary);
+  }
+}
+
+.au-tabs__tab:hover:not(:disabled) { color: var(--au-color-text-primary); }
 .au-tabs__tab.is-active {
   color: var(--au-color-primary);
   font-weight: var(--au-font-weight-semibold);
 }
-
 .au-tabs__tab:active:not(:disabled) {
   color: color-mix(in srgb, var(--au-color-primary) 78%, var(--au-color-text-primary));
+}
+
+@media (max-width: 640px) {
+  .au-tabs.is-default .au-tabs__tab { padding-inline: 4px; }
 }

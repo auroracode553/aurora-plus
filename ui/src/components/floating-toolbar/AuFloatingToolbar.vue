@@ -4,7 +4,7 @@
       <div
         v-if="visible"
         ref="toolbarRef"
-        class="au-floating-toolbar au-component au-surface au-depth-overlay au-motion-popover au-motion-state"
+        class="au-floating-toolbar au au-surface au-depth-overlay au-motion-popover au-motion-state"
         :class="[`is-${activePlacement}`, `is-${size}`]"
         :style="toolbarStyle"
         @pointerdown.stop

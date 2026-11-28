@@ -1,5 +1,5 @@
 <template>
-  <div class="au-skeleton au-component au-motion-state">
+  <div class="au-skeleton au au-motion-state">
     <template v-if="visible">
       <div v-for="index in safeCount" :key="index" class="au-skeleton__group" :class="{ 'au-motion-reveal': animated }">
         <slot name="template" :index="index - 1">

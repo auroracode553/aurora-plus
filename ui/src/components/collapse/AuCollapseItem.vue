@@ -45,7 +45,7 @@ function toggle() {
 
 <template>
   <section
-    class="au-collapse-item au-component au-motion-state"
+    class="au-collapse-item au au-motion-state"
     :class="[
       `au-collapse-item--${variant}`, `au-collapse-item--${size}`,
       { 'is-expanded': expanded, 'is-disabled': disabled, 'is-fill': fill },
