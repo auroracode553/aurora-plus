@@ -6,11 +6,11 @@ import collapseBasicSource from '../.vitepress/theme/examples/collapse/CollapseB
 
 # Collapse 折叠面板
 
-`AuCollapseItem` 提供紧凑的标题、摘要、展开入口与完整内容区域，可独立使用。`AuCollapse` 管理多个子项的展开状态；开启 `accordion` 后成为手风琴，同一时间只展开一项。面板表面不模糊背景。
+`AuCollapseItem` 提供紧凑的标题、摘要、展开入口与完整内容区域，可独立使用。`AuCollapse` 管理多个子项的展开状态；开启 `accordion` 后成为手风琴，同一时间只展开一项。面板外轮廓为直角，表面不模糊背景。
 
 ## 基础用法
 
-<DemoBlock title="独立面板、多项展开与手风琴" :source="collapseBasicSource">
+<DemoBlock title="独立折叠面板" :source="collapseBasicSource">
   <CollapseBasic />
 </DemoBlock>
 
@@ -40,7 +40,6 @@ import collapseBasicSource from '../.vitepress/theme/examples/collapse/CollapseB
 | destroy-on-close | 关闭时是否卸载正文 | boolean | false |
 | fill | 填满具有确定高度的父容器，并独立滚动正文 | boolean | false |
 | size | small / default；省略时继承分组尺寸 | string | default |
-| variant | panel 表面 / plain 透明嵌入 | string | panel |
 
 ## Events
 

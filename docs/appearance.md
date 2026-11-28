@@ -9,8 +9,7 @@ Aurora Plus 全库使用统一外观，没有材质属性、档位、切换 API 
 | `ui/src/theme/_config.scss` | 唯一的 `$surface-opacity=98%` 与 `surface-background()` 配方，供主题令牌、语义按钮及反色表面复用 |
 | `ui/src/theme/_surface-tokens.scss`、`_surfaces.scss`、`_glass.scss` | 分别维护表面颜色令牌、通用样式/能力回退与主题阴影；不重复定义底色 |
 | `ui/src/utils/glass/surface.js` | 公开 `createAuroraGlassSurface`，仅为框架外浮层设置固定磨砂、可选阴影和 CSS 按压类；内置组件不调用此适配器 |
-| `ui/src/utils/glass/motion.js` | Tabs 位置弹簧与静止即停止的帧循环 |
-| `ui/src/utils/use-sliding-indicator.js` | Tabs 指示线的布局坐标测量、位置弹簧与生命周期 |
+| `ui/src/utils/use-tab-indicator.js` | Tabs 选中层的布局坐标测量与定位 |
 | `ui/src/theme/mixins/_field-sizing.scss` | Input、Select、范围及颜色选择器共用的尺寸与触屏适配；FormItem 复用标签高度 |
 | `ui/src/components/switch/use-switch-motion.js` | 开关拖动位置、指针取消及受控状态恢复；普通切换交给组件 CSS |
 | `ui/src/components/slider/AuSlider.vue` | 填充与实体滑块直接读取同一比例；指针、键盘和值提交统一由组件处理 |
@@ -62,12 +61,12 @@ Button、ButtonGroupItem 和菜单操作项通过 CSS `:active` 缩放到 0.975�
 
 Card、CollapseItem 和 MenuList 属于正文承载表面：保留既有底色、边框、阴影与 hoverable/展开动画，不建立背景滤镜。`mixins/_surfaces.scss` 的 content 配方统一关闭标准与 WebKit 背景滤镜，避免长页面中大面积、嵌套表面随滚动重复合成。模态全屏交互层保持透明，图片预览保留独立底幕。
 
-颜色遵守原语义。全部文字表面统一使用 98% 覆盖率，浅色取白色、深色取主题石墨色；普通与 elevated 表面指向同一底色，subtle 只改变面色。MenuBar、Dropdown、ContextMenu、Popover、Tooltip、Select、日期/时间/树选择面板、Dialog、Drawer、Message/MessageBox、按钮组和工具条均沿公共令牌或同一 Sass 配方取色；Avatar、Tag、Trend 的语义浅底合成在公共底面上，Switch 关闭轨道和局部 Loading 也不再单独稀释底面。选中、悬停、禁用、进度/滑块和颜色预览继续使用各自的状态与数据色；透明内容容器、模态交互层和图片预览底幕保留既有职责。Button 不使用品牌投影或附加轮廓。加载按钮保持正常表面并阻止点击；禁用按钮无阴影和按压。表格、树和正文滚动容器不增加着色背景；固定列保留不透明的内容底色，避免横向滚动时后方文字透出并重叠。
+颜色遵守原语义。全部文字表面统一使用 98% 覆盖率，浅色取白色、深色取主题石墨色；普通与 elevated 表面指向同一底色，subtle 只改变面色。MenuBar、Dropdown、ContextMenu、Popover、Tooltip、Select、日期/时间/树选择面板、Dialog、Drawer、Message/MessageBox、按钮组和工具条均沿公共令牌或同一 Sass 配方取色；Avatar 和 Tag 的语义浅底合成在公共底面上，Switch 关闭轨道和局部 Loading 也不再单独稀释底面。选中、悬停、禁用、进度/滑块和颜色预览继续使用各自的状态与数据色；透明内容容器、模态交互层和图片预览底幕保留既有职责。Button 不使用品牌投影或附加轮廓。加载按钮保持正常表面并阻止点击；禁用按钮无阴影和按压。表格、树和正文滚动容器不增加着色背景；固定列保留不透明的内容底色，避免横向滚动时后方文字透出并重叠。
 
 ## 动效和提交
 
 - Tabs 指示线的位置和尺寸采用 stiffness=1000、dampingRatio=1，阈值 0.001；物理积分使用解析解，中断时保留当前速度。
-- Tabs 保留细指示线和横向滚动语义，只使用位置弹簧。
+- Tabs 选中层按当前标签的实际尺寸与位置直接定位，支持横向滚动。
 - Switch 使用不透明白色实体滑块和公共轻阴影，默认 200ms CSS 位置/轨道色过渡；拖动期间关闭过渡，直接跟随指针。不计算速度样本、形变或材质弹簧，窗口 blur 监听只在持有指针期间存在。
 - Switch 指针横移立即更新临时目标，RTL 反转方向；松手以 0.5 吸附，最多提交一次。取消、纵向接管、窗口失焦和失去可用性均恢复宿主值。宿主拒绝更新时，下一次 Vue 更新后回到绑定值，不保留另一份业务状态。
 - Slider 的拖动、键盘和外部值均直接定位，填充与实体滑块共用实际比例，不创建展示值弹簧或动画循环。原有 input/change 触发时机和键盘 range 保留，滑块不缩放。
@@ -76,7 +75,7 @@ Card、CollapseItem 和 MenuList 属于正文承载表面：保留既有底色�
 
 ## 生命周期、性能与平台边界
 
-内置组件不挂载玻璃指令或创建表面适配器，不为表面注册 ResizeObserver、IntersectionObserver、MutationObserver、指针事件或动画帧。主题使用 CSS 变量继承，无主题观察或逐表面调度。Tabs 自己的布局测量、浮层定位及虚拟滚动仍由各自模块管理，位置弹簧静止即停止，不做常驻动画或正文截图。
+内置组件不挂载玻璃指令或创建表面适配器，不为表面注册 ResizeObserver、IntersectionObserver、MutationObserver、指针事件或动画帧。主题通过 CSS 变量继承。Tabs 布局测量、浮层定位和虚拟滚动由各自模块管理。
 
 框架外表面适配器只设置固定背景滤镜、可选按钮阴影及现有 `au-motion-control` 类，不读取布局或监听事件，不插入子节点。`update()` 更新配置时重新应用静态样式，`destroy()` 只恢复仍由自身持有的样式和类；既有定位及宿主内容保持原样。
 

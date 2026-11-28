@@ -10,7 +10,6 @@ Aurora Plus 是 Vue 3 通用组件库，npm 包名为 `aurora-plus`。公共 API
 | `AuTag` | 语义色标签、状态点与关闭操作 |
 | `AuAvatar` | 图片头像、姓名缩写与加载失败回退 |
 | `AuNumber` | 支持小数、负数和地区格式的逐位滚动数字 |
-| `AuTrend` | 变化幅度与方向语义 |
 | `AuEmpty` | 图标、说明和操作区组成的空状态 |
 | `AuProgress` | 线形、圆环与刻度环进度 |
 | `AuPageHeader` | 标题、说明、返回事件与操作区 |

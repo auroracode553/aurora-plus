@@ -14,7 +14,6 @@ const props = defineProps({
   destroyOnClose: { type: Boolean, default: false },
   fill: { type: Boolean, default: false },
   size: { type: String, default: undefined, validator: (value) => ['small', 'default'].includes(value) },
-  variant: { type: String, default: 'panel', validator: (value) => ['panel', 'plain'].includes(value) },
 });
 const emit = defineEmits(['update:modelValue', 'change']);
 const transition = useCollapseTransition(() => props.fill);
@@ -45,11 +44,10 @@ function toggle() {
 
 <template>
   <section
-    class="au-collapse-item au au-motion-state"
+    class="au-collapse-item au au-motion-state au-surface au-surface--base au-surface-frame"
     :class="[
-      `au-collapse-item--${variant}`, `au-collapse-item--${size}`,
+      `au-collapse-item--${size}`,
       { 'is-expanded': expanded, 'is-disabled': disabled, 'is-fill': fill },
-      variant === 'panel' ? 'au-surface au-surface--base au-surface-frame' : '',
     ]"
   >
     <div class="au-collapse-item__header">

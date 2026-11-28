@@ -9,7 +9,6 @@ import { AuPageHeader } from './components/page-header/index.js';
 import { AuProgress } from './components/progress/index.js';
 import { AuTag } from './components/tag/index.js';
 import { AuTransition, AuTransitionGroup } from './components/transition/index.js';
-import { AuTrend } from './components/trend/index.js';
 import { AuButton } from './components/button/index.js';
 import { AuButtonGroup, AuButtonGroupItem } from './components/button-group/index.js';
 import { AuCard } from './components/card/index.js';
@@ -75,7 +74,6 @@ const components = [
   AuTag,
   AuTransition,
   AuTransitionGroup,
-  AuTrend,
   AuBadge,
   AuButton,
   AuButtonGroup,
@@ -160,7 +158,6 @@ export {
   AuTag,
   AuTransition,
   AuTransitionGroup,
-  AuTrend,
   AuBadge,
   AuButton,
   AuButtonGroup,

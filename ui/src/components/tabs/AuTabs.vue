@@ -5,7 +5,7 @@
     :class="[`is-${type}`, { 'is-fill': fill }]"
     @keydown="handleKeydown"
   >
-    <span class="au-tabs__indicator" :class="{ 'is-animated': animated }" :style="indicatorStyle" />
+    <span class="au-tabs__indicator" :style="indicatorStyle" />
     <button
       v-for="item in items"
       :key="resolveValue(item)"
@@ -26,7 +26,7 @@
 
 <script setup>
 import { ref } from 'vue';
-import { useSlidingIndicator } from '../../utils/use-sliding-indicator.js';
+import { useTabIndicator } from '../../utils/use-tab-indicator.js';
 
 const props = defineProps({
   modelValue: { type: [String, Number], default: '' },
@@ -38,11 +38,10 @@ const props = defineProps({
 
 const emit = defineEmits(['update:modelValue', 'change', 'select']);
 const tabsRef = ref(null);
-const { style: indicatorStyle, animated } = useSlidingIndicator(tabsRef, {
+const indicatorStyle = useTabIndicator(tabsRef, {
   target: () => tabsRef.value?.querySelector(props.type === 'simple'
     ? '.au-tabs__tab.is-active .au-tabs__label' : '.au-tabs__tab.is-active'),
   dependencies: [() => props.modelValue, () => props.items, () => props.valueKey, () => props.fill, () => props.type],
-  layoutKey: () => props.type,
   // 分段选中层跟随按钮，简约指示线只跟随文字宽度。
   geometry: ({ x, y, width, height }) => props.type === 'simple'
     ? { x, y: y + height + 1, width, height: 2 } : { x, y, width, height },
