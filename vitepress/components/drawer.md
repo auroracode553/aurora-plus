@@ -17,6 +17,50 @@ import drawerBasicSource from '../.vitepress/theme/examples/drawer/DrawerBasic.v
   <DrawerBasic />
 </DemoBlock>
 
+## 固定工具区与标题操作
+
+标题操作放入 `header-actions`，标签页或筛选控件放入 `toolbar`。工具区位于标题栏和正文之间，只有正文滚动；`withHeader=false` 不影响工具区。`toolbar` 不添加内边距，填满宽度的标签页可直接使用 `AuTabs fill`。
+
+```vue
+<script setup>
+import { computed, ref } from 'vue';
+
+const open = ref(false);
+const activeTab = ref('all');
+const tabs = [
+  { value: 'all', label: '全部' },
+  { value: 'saved', label: '已收藏' },
+];
+const records = ref([
+  { id: 1, title: '设计资料', saved: true },
+  { id: 2, title: '会议纪要', saved: false },
+  { id: 3, title: '使用说明', saved: true },
+]);
+const visibleRecords = computed(() => activeTab.value === 'saved'
+  ? records.value.filter(record => record.saved)
+  : records.value);
+</script>
+
+<template>
+  <AuButton @click="open = true">打开内容列表</AuButton>
+  <AuDrawer v-model="open" title="内容列表" padding="compact">
+    <template #header-actions>
+      <span>{{ records.length }} 条</span>
+      <AuPopconfirm title="确定清空全部内容？" @confirm="records = []">
+        <template #reference>
+          <AuButton type="danger" :disabled="!records.length">清空</AuButton>
+        </template>
+      </AuPopconfirm>
+    </template>
+    <template #toolbar>
+      <AuTabs v-model="activeTab" :items="tabs" fill />
+    </template>
+    <p v-for="record in visibleRecords" :key="record.id">{{ record.title }}</p>
+    <p v-if="!visibleRecords.length">暂无内容</p>
+  </AuDrawer>
+</template>
+```
+
 ## Drawer API
 
 ### Attributes
@@ -27,6 +71,7 @@ import drawerBasicSource from '../.vitepress/theme/examples/drawer/DrawerBasic.v
 | title | 默认标题 | string |  |
 | direction | 打开方向：ltr 左侧、rtl 右侧、ttb 顶部、btt 底部 | string | rtl |
 | size | 水平方向为宽度，垂直方向为高度；数字转换为 px | string / number | min(420px, calc(100vw - 16px)) |
+| padding | 内边距：default 保留默认标题、正文和底部留白；compact 同时收紧三处留白；none 仅取消正文留白，标题与底部保持默认。工具区始终无内边距 | 'default' \| 'compact' \| 'none' | default |
 | fullWidth | 左右侧抽屉铺满可用宽度，覆盖 size 与默认侧边留白，并移除圆角；上下抽屉不受影响 | boolean | false |
 | modal | 是否启用透明模态交互层 | boolean | true |
 | lockScroll | 显示期间是否锁定页面滚动 | boolean | true |
@@ -36,7 +81,7 @@ import drawerBasicSource from '../.vitepress/theme/examples/drawer/DrawerBasic.v
 | closeOnClickModal | 点击模态交互层是否关闭 | boolean | true |
 | closeOnPressEscape | 按 Escape 是否关闭 | boolean | true |
 | showClose | 是否显示标题栏关闭按钮 | boolean | true |
-| withHeader | 是否渲染标题栏；关闭后标题、关闭按钮和 header 插槽均不渲染 | boolean | true |
+| withHeader | 是否渲染标题栏；关闭后标题、关闭按钮、header 与 header-actions 插槽均不渲染 | boolean | true |
 | closeLabel | 关闭按钮提示 | string | 关闭抽屉 |
 | destroyOnClose | 关闭过渡完成后是否销毁内容 | boolean | false |
 | beforeClose | 关闭前守卫；接收 done，也支持返回布尔值或 Promise | (done) =&gt; void \| boolean \| Promise&lt;boolean&gt; | — |
@@ -59,6 +104,8 @@ import drawerBasicSource from '../.vitepress/theme/examples/drawer/DrawerBasic.v
 | --- | --- | --- |
 | default | { close } | 抽屉正文 |
 | header | { close } | 自定义标题栏内容 |
+| header-actions | { close } | 标题或自定义 header 之后、关闭按钮之前的横排操作区；标题区域可收缩并完整换行 |
+| toolbar | { close } | 标题栏和正文之间的固定工具区；不随正文滚动，未提供时不渲染 |
 | footer | { close } | 底部操作区；未提供时不渲染 footer |
 
 ### Exposes

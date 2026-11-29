@@ -17,16 +17,21 @@
           ref="drawerRef"
           v-bind="$attrs"
           class="au-drawer au-motion-panel au au-surface au-depth-overlay au-overlay-surface au-motion-state"
-          :class="['is-' + direction, { 'is-full-width': fullWidth && (direction === 'ltr' || direction === 'rtl') }]"
+          :class="['is-' + direction, 'is-padding-' + padding, { 'is-full-width': fullWidth && (direction === 'ltr' || direction === 'rtl') }]"
           :style="drawerStyle"
           tabindex="-1"
           @mousedown.stop
         >
           <template v-if="!destroyOnClose || contentRendered">
-            <header v-if="hasHeader" class="au-drawer__header">
-              <slot name="header" :close="close">
-                <h2 v-if="title" class="au-drawer__title au-wrap-anywhere">{{ title }}</h2>
-              </slot>
+            <header v-if="hasHeader" class="au-drawer__header" :class="{ 'has-actions': $slots['header-actions'] }">
+              <div class="au-drawer__heading">
+                <slot name="header" :close="close">
+                  <h2 v-if="title" class="au-drawer__title au-wrap-anywhere">{{ title }}</h2>
+                </slot>
+              </div>
+              <div v-if="$slots['header-actions']" class="au-drawer__header-actions">
+                <slot name="header-actions" :close="close"></slot>
+              </div>
               <AuTooltip v-if="showClose" :content="closeLabel" :disabled="!closeLabel">
                 <AuButton
                   class="au-drawer__close"
@@ -37,6 +42,10 @@
                 />
               </AuTooltip>
             </header>
+
+            <div v-if="$slots.toolbar" class="au-drawer__toolbar">
+              <slot name="toolbar" :close="close"></slot>
+            </div>
 
             <div class="au-drawer__body au-scroll-region au-thin-scrollbar">
               <slot :close="close"></slot>
@@ -71,6 +80,11 @@ const props = defineProps({
     validator: (value) => ['ltr', 'rtl', 'ttb', 'btt'].includes(value),
   },
   size: { type: [String, Number], default: 'min(420px, calc(100vw - 16px))' },
+  padding: {
+    type: String,
+    default: 'default',
+    validator: (value) => ['compact', 'default', 'none'].includes(value),
+  },
   fullWidth: { type: Boolean, default: false },
   modal: { type: Boolean, default: true },
   lockScroll: { type: Boolean, default: true },
@@ -108,7 +122,7 @@ let previouslyFocusedElement = null;
 let closeRequestId = 0;
 
 const hasHeader = computed(() => {
-  return props.withHeader && Boolean(props.title || slots.header || props.showClose);
+  return props.withHeader && Boolean(props.title || slots.header || slots['header-actions'] || props.showClose);
 });
 const overlayStyle = computed(() => ({
   zIndex: overlayLayer.value,
