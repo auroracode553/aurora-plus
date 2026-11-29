@@ -69,7 +69,7 @@ WindowTitleBar 和 MenuBar 的整栏使用公共固定磨砂，底色直接引�
 
 Button、ButtonGroupItem 和菜单操作项通过 CSS `:active` 缩放到 0.975，释放恢复到 1；按压/恢复的默认时长为 85/180ms，曲线复用全局 `(0.23,1,0.32,1)`，不改变透明度或逐帧重绘阴影。窗口控件只切换背景与文字颜色，不执行缩放。颜色与阴影使用全局语义变量，主题变化由 CSS 继承即时生效。
 
-Card、CollapseItem 和 MenuList 使用正文表面。CollapseItem 的外轮廓为直角。`mixins/_surfaces.scss` 的 content 配方关闭标准与 WebKit 背景滤镜，避免长页面中大面积、嵌套表面随滚动重复合成。模态全屏交互层保持透明，图片预览保留独立底幕。
+Card、CollapseItem 和 MenuList 使用正文表面。MenuListItem 不使用悬停或按压底色、按压缩放及行过渡；普通和语义色条目共用该规则，显式 `selected` 状态仍显示对应选中底色，点击、链接、禁用和键盘操作保持原语义。CollapseItem 的外轮廓为直角。`mixins/_surfaces.scss` 的 content 配方关闭标准与 WebKit 背景滤镜，避免长页面中大面积、嵌套表面随滚动重复合成。模态全屏交互层保持透明，图片预览保留独立底幕。
 
 颜色遵守原语义。全部文字表面统一使用 98% 覆盖率，浅色取白色、深色取主题石墨色；普通与 elevated 表面指向同一底色，subtle 只改变面色。MenuBar、Dropdown、ContextMenu、Popover、Tooltip、Select、日期/时间/树选择面板、Dialog、Drawer、Message/MessageBox、按钮组和工具条均沿公共令牌或同一 Sass 配方取色；Avatar 和 Tag 的语义浅底合成在公共底面上，Switch 关闭轨道和局部 Loading 也不再单独稀释底面。选中、悬停、禁用、进度/滑块和颜色预览继续使用各自的状态与数据色；透明内容容器、模态交互层和图片预览底幕保留既有职责。Button 不使用品牌投影或附加轮廓。禁用按钮无阴影和按压。表格、树和正文滚动容器不增加着色背景；固定列保留不透明的内容底色，避免横向滚动时后方文字透出并重叠。
 
