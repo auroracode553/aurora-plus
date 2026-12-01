@@ -10,6 +10,10 @@ import tableScrollSource from '../.vitepress/theme/examples/table/TableScroll.vu
 
 展示可排序、选择的数据；单元格内容可换行。大数据列表使用 [VirtualTable](/components/virtual-table)。
 
+普通列省略 `width` 时，按实际表头和已渲染内容取得偏好宽度，并自动分配容器剩余空间。可伸展列的长正文测量偏好最多为 240px，不限制最终伸展宽度；空间不足时可伸展列收缩至 `minWidth` 并完整换行，固定尺寸列、`flexGrow=0` 列和其他列最小宽度的合计超过容器时才横向滚动。列宽在同一列保留期间只按新内容扩大测量偏好，避免实时更新或滚动时来回跳动；容器尺寸和列配置改变会重新分配宽度。
+
+通过 `flexGrow` 调整余量比例，例如摘要设为 `2`，名称和数值列沿用默认 `1`。选择、索引及显式指定 `width` 的列默认不伸展，显式 `:flex-grow="0"` 可让操作列仅占内容所需空间。设置 `maxWidth` 会限制该列继续伸展，达到上限后的余量交给其他可伸展列。
+
 ## 基础用法
 
 <DemoBlock title="表格、排序与选择" :source="tableBasicSource">
@@ -32,7 +36,7 @@ import tableScrollSource from '../.vitepress/theme/examples/table/TableScroll.vu
 | width | 表格宽度 | string / number | 100% |
 | height | 表格高度，数字单位为 px | string / number | 400 |
 | autoHeight | 按内容展开高度，忽略 height | boolean | false |
-| headerHeight | 表头高度，单位 px | number | 36 |
+| headerHeight | 表头最小高度，单位 px；长标题完整换行并展开 | number | 36 |
 | rowKey | 行标识字段路径或函数 | string / Function | id |
 | rowClass | 行类名或 ({ row, rowIndex }) =&gt; string | string / Function | '' |
 | sortBy | 受控排序 { key, order }，支持 v-model:sort-by | object | — |
@@ -92,10 +96,10 @@ import tableScrollSource from '../.vitepress/theme/examples/table/TableScroll.vu
 | type | default / selection / index | string | default |
 | prop | 行对象字段路径，支持 profile.name | string | '' |
 | label | 表头文字 | string | '' |
-| width | 列宽，单位 px | number / string | 普通列 120，选择 / 索引列 48 |
+| width | 显式基础列宽，单位 px；省略时普通列按内容测量并自适应 | number / string | 未测量普通列 120，选择 / 索引列 48 |
 | minWidth | 最小列宽，单位 px | number / string | 普通列 60，选择 / 索引列 44 |
 | maxWidth | 最大列宽，单位 px | number / string | 无上限 |
-| flexGrow | 剩余宽度的扩展比例 | number | 0 |
+| flexGrow | 剩余宽度的扩展比例，0 不伸展 | number | 自适应普通列 1；显式 width、选择 / 索引列 0 |
 | align | left / center / right | string | left；选择 / 索引列居中 |
 | fixed | 固定位置：true / left / right | boolean / string | false |
 | sortable | 开启列排序 | boolean | false |

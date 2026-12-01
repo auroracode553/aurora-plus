@@ -103,6 +103,24 @@
   overflow-wrap: anywhere;
 }
 
+.au-table__cell-content {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.au-table [data-au-table-measure] > [data-au-table-content] {
+  flex: none;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.au-table [data-au-table-measure] .au-table__sort-button {
+  width: max-content;
+}
+
 .au-table__header-cell.is-utility,
 .au-table__cell.is-utility {
   justify-content: center;

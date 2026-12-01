@@ -11,35 +11,63 @@ function getColumnKey(column, index) {
   return column.key ?? column.dataKey ?? `column-${index}`;
 }
 
-export function resolveTableColumns(columns, viewportWidth = 0) {
+export function resolveTableColumns(columns, viewportWidth = 0, measuredWidths = new Map()) {
   const normalized = columns.map((column, index) => {
+    const key = getColumnKey(column, index);
     const isUtilityColumn = column.type === 'selection' || column.type === 'index';
-    const minWidth = toPositiveNumber(column.minWidth, isUtilityColumn ? 44 : 60);
-    const maxWidth = toPositiveNumber(column.maxWidth, Number.POSITIVE_INFINITY);
-    const baseWidth = clamp(toPositiveNumber(column.width, isUtilityColumn ? 48 : 120), minWidth, maxWidth);
+    const minWidth = Math.ceil(toPositiveNumber(column.minWidth, isUtilityColumn ? 44 : 60));
+    const maxWidth = Math.max(minWidth, Math.floor(toPositiveNumber(column.maxWidth, Number.POSITIVE_INFINITY)));
+    const explicitWidth = toPositiveNumber(column.width, 0);
+    const adaptive = !explicitWidth && !isUtilityColumn;
+    const baseWidth = clamp(explicitWidth || (isUtilityColumn ? 48 : measuredWidths.get(String(key)) ?? 120), minWidth, maxWidth);
+    const weight = Number(column.flexGrow);
     return {
       ...column,
-      key: getColumnKey(column, index),
+      key,
       dataKey: column.dataKey ?? column.key ?? '',
       width: baseWidth,
       minWidth,
       maxWidth,
-      flexGrow: Math.max(Number(column.flexGrow) || 0, 0),
+      adaptive,
+      flexGrow: column.flexGrow == null ? (adaptive ? 1 : 0) : (Number.isFinite(weight) ? Math.max(weight, 0) : 0),
+      resolvedWidth: baseWidth,
       align: isUtilityColumn ? 'center' : (['left', 'center', 'right'].includes(column.align) ? column.align : 'left'),
     };
   });
 
   const baseWidth = normalized.reduce((sum, column) => sum + column.width, 0);
-  const totalFlex = normalized.reduce((sum, column) => sum + column.flexGrow, 0);
-  const extraWidth = Math.max(viewportWidth - baseWidth, 0);
-  const withWidths = normalized.map((column) => ({
-    ...column,
-    resolvedWidth: clamp(
-      column.width + (totalFlex > 0 ? extraWidth * column.flexGrow / totalFlex : 0),
-      column.minWidth,
-      column.maxWidth,
-    ),
-  }));
+  if (viewportWidth > 0 && viewportWidth < baseWidth) {
+    // 收缩内容偏好宽度，不突破可读下限；固定尺寸列不参加收缩。
+    const shrinkable = normalized.filter((column) => column.adaptive && column.flexGrow > 0);
+    const capacity = shrinkable.reduce((sum, column) => sum + column.width - column.minWidth, 0);
+    const reduction = Math.min(baseWidth - viewportWidth, capacity);
+    if (capacity) for (const column of shrinkable) {
+      column.resolvedWidth -= reduction * (column.width - column.minWidth) / capacity;
+    }
+  } else {
+    let remaining = Math.max(viewportWidth - baseWidth, 0);
+    let growing = normalized.filter((column) => column.flexGrow > 0 && column.resolvedWidth < column.maxWidth);
+    // 达到上限的列退出分配，余量继续交给其他列，避免右侧留下未分配空白。
+    while (remaining > 0.001 && growing.length) {
+      const weight = growing.reduce((sum, column) => sum + column.flexGrow, 0);
+      const budget = remaining;
+      for (const column of growing) {
+        const addition = Math.min(budget * column.flexGrow / weight, column.maxWidth - column.resolvedWidth);
+        column.resolvedWidth += addition;
+        remaining -= addition;
+      }
+      growing = growing.filter((column) => column.resolvedWidth < column.maxWidth);
+    }
+  }
+  const withWidths = normalized;
+  let accumulatedWidth = 0;
+  let roundedWidth = 0;
+  for (const column of withWidths) {
+    accumulatedWidth += column.resolvedWidth;
+    const next = Math.round(accumulatedWidth);
+    column.resolvedWidth = next - roundedWidth;
+    roundedWidth = next;
+  }
 
   let leftOffset = 0;
   withWidths.forEach((column) => {

@@ -10,7 +10,7 @@ const TableColumn = defineComponent({
     width: { type: [Number, String], default: undefined },
     minWidth: { type: [Number, String], default: undefined },
     maxWidth: { type: [Number, String], default: undefined },
-    flexGrow: { type: Number, default: 0 },
+    flexGrow: { type: Number, default: undefined },
     align: { type: String, default: 'left' },
     fixed: { type: [Boolean, String], default: false },
     sortable: { type: Boolean, default: false },

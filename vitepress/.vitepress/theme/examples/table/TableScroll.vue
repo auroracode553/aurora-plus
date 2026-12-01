@@ -9,11 +9,11 @@
     </div>
 
     <AuTable ref="tableRef" :data="rows" :height="210" :show-scroll="showScroll" row-key="id">
-      <AuTableColumn prop="id" label="编号" :width="90" fixed />
-      <AuTableColumn prop="name" label="任务" :width="220" />
-      <AuTableColumn prop="owner" label="负责人" :width="160" />
-      <AuTableColumn prop="summary" label="说明" :width="500" />
-      <AuTableColumn prop="updatedAt" label="更新时间" :width="220" />
+      <AuTableColumn prop="id" label="编号" :min-width="70" fixed />
+      <AuTableColumn prop="name" label="任务" :min-width="150" />
+      <AuTableColumn prop="owner" label="负责人" :min-width="100" />
+      <AuTableColumn prop="summary" label="说明" :min-width="300" :flex-grow="2" />
+      <AuTableColumn prop="updatedAt" label="更新时间" :min-width="180" />
     </AuTable>
   </div>
 </template>

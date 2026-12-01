@@ -10,6 +10,8 @@ import virtualTableAutoHeightSource from '../.vitepress/theme/examples/virtual-t
 
 固定行高的大数据表格，仅渲染可见行。列配置见 [TableColumn API](/components/table#tablecolumn-api)。
 
+列宽与普通表格使用相同的内容测量、最小宽度及余量分配规则，测量仅读取实际渲染的表头和可见行，不为列宽遍历全部数据。滚动中遇到更宽内容时保留该列已测得的偏好，避免列宽反复缩放。表头按 `headerHeight` 最小高度完整换行，数据行仍为固定 `rowHeight`，适合数值、状态和短文本；需要任意长度正文完整换行、由内容决定行高时使用 [Table](/components/table)。
+
 ## 基础用法
 
 <DemoBlock title="10,000 行数据" :source="virtualTableBasicSource">
@@ -33,7 +35,7 @@ import virtualTableAutoHeightSource from '../.vitepress/theme/examples/virtual-t
 | height | 表格高度，数字单位为 px | string / number | 400 |
 | autoHeight | 按全部行展开高度，忽略 height | boolean | false |
 | rowHeight | 固定行高，单位 px | number | 40 |
-| headerHeight | 表头高度，单位 px | number | 36 |
+| headerHeight | 表头最小高度，单位 px；长标题完整换行并展开 | number | 36 |
 | overscan | 视口上下额外渲染行数 | number | 6 |
 | rowKey | 行标识字段路径或函数 | string / Function | id |
 | rowClass | 行类名或 ({ row, rowIndex }) =&gt; string | string / Function | '' |

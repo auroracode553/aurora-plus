@@ -21,6 +21,7 @@
           class="au-virtual-table__header-cell"
           :class="[getColumnClasses(column), { 'au-forced-canvas': column.fixed }]"
           :style="getColumnStyle(column)"
+          :data-au-table-column="column.key"
         >
           <AuCheckbox
             v-if="column.type === 'selection'"
@@ -32,19 +33,21 @@
             @change="toggleAllSelection(column)"
           />
           <span v-else-if="column.type === 'index'">{{ column.title }}</span>
-          <button
-            v-else-if="column.sortable"
-            class="au-virtual-table__sort-button au-control-reset au-motion-control"
-            type="button"
-            :style="{ justifyContent: getJustifyContent(column.align) }"
-            @click="toggleSort(column)"
-          >
-            <TableSlot v-if="column.renderHeader" :render="column.renderHeader" :context="{ column }" />
-            <span v-else class="au-virtual-table__cell-text au-truncate">{{ column.title }}</span>
-            <AuIcon class="au-virtual-table__sort-icon au-meta-muted" :icon="getSortIcon(column)" />
-          </button>
-          <TableSlot v-else-if="column.renderHeader" :render="column.renderHeader" :context="{ column }" />
-          <span v-else class="au-virtual-table__cell-text au-truncate">{{ column.title }}</span>
+          <div v-else class="au-virtual-table__cell-content" data-au-table-content>
+            <button
+              v-if="column.sortable"
+              class="au-virtual-table__sort-button au-control-reset au-motion-control"
+              type="button"
+              :style="{ justifyContent: getJustifyContent(column.align) }"
+              @click="toggleSort(column)"
+            >
+              <TableSlot v-if="column.renderHeader" :render="column.renderHeader" :context="{ column }" />
+              <span v-else class="au-virtual-table__cell-text">{{ column.title }}</span>
+              <AuIcon class="au-virtual-table__sort-icon au-meta-muted" :icon="getSortIcon(column)" />
+            </button>
+            <TableSlot v-else-if="column.renderHeader" :render="column.renderHeader" :context="{ column }" />
+            <span v-else class="au-virtual-table__cell-text">{{ column.title }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -81,6 +84,7 @@
               class="au-virtual-table__cell"
               :class="[getColumnClasses(column), { 'au-forced-canvas': column.fixed }]"
               :style="getColumnStyle(column)"
+              :data-au-table-column="column.key"
               @click="handleCellClick(entry, column, $event)"
             >
               <AuCheckbox
@@ -91,8 +95,10 @@
                 @change="toggleRowSelection(entry.row, undefined, column)"
               />
               <span v-else-if="column.type === 'index'">{{ entry.visibleIndex + 1 }}</span>
-              <TableSlot v-else-if="column.renderCell" :render="column.renderCell" :context="{ row: entry.row, column, value: getCellValue(entry.row, column), index: entry.sourceIndex }" />
-              <span v-else class="au-virtual-table__cell-text au-truncate">{{ formatCell(entry.row, column, entry.sourceIndex) }}</span>
+              <div v-else class="au-virtual-table__cell-content" data-au-table-content>
+                <TableSlot v-if="column.renderCell" :render="column.renderCell" :context="{ row: entry.row, column, value: getCellValue(entry.row, column), index: entry.sourceIndex }" />
+                <span v-else class="au-virtual-table__cell-text">{{ formatCell(entry.row, column, entry.sourceIndex) }}</span>
+              </div>
             </div>
           </div>
         </template>
@@ -120,6 +126,7 @@ import AuLoadingSpinner from '../loading/AuLoadingSpinner.vue';
 import { TableSlot } from '../../utils/TableSlot.js';
 import { useTableColumns } from '../../utils/tableColumns.js';
 import { useTableSelection } from '../../utils/tableSelection.js';
+import { useTableMeasurements } from '../../utils/tableMeasurements.js';
 import { formatSize, getValueByPath, normalizeSort, resolveTableColumns, sortTableRows } from '../../utils/tableModel.js';
 
 const props = defineProps({
@@ -162,10 +169,12 @@ const scrollTop = ref(0);
 const scrollLeft = ref(0);
 const viewportWidth = ref(0);
 const viewportHeight = ref(0);
+const renderedHeaderHeight = ref(0);
 const horizontalScrollbarHeight = ref(0);
 const frameBorderHeight = ref(0);
 const innerSort = ref(normalizeSort(props.sortBy || props.defaultSort));
 const declaredColumns = useTableColumns(useSlots());
+const { measuredWidths, measureColumns } = useTableMeasurements(rootRef, declaredColumns);
 const {
   selection, currentRow, isSelected, isSelectable, selectionStatus, isCurrent,
   toggleRowSelection, toggleAllSelection: toggleAllRows, clearSelection, setCurrentRow,
@@ -173,7 +182,7 @@ const {
 let resizeObserver = null;
 let listeningWindowResize = false;
 
-const resolvedColumns = computed(() => resolveTableColumns(declaredColumns.value, viewportWidth.value));
+const resolvedColumns = computed(() => resolveTableColumns(declaredColumns.value, viewportWidth.value, measuredWidths.value));
 const selectionStates = computed(() => new Map(resolvedColumns.value
   .filter((column) => column.type === 'selection')
   .map((column) => [column.key, selectionStatus(column)])));
@@ -182,14 +191,14 @@ const tableWidth = computed(() => resolvedColumns.value.reduce(
   0,
 ));
 // 仅在列宽确实超出视口时启用横向滚动，避免亚像素宽度误差。
-const hasHorizontalOverflow = computed(() => viewportWidth.value > 0 && tableWidth.value > viewportWidth.value);
+const hasHorizontalOverflow = computed(() => viewportWidth.value > 0 && tableWidth.value - viewportWidth.value > 0.01);
 const canvasWidth = computed(() => Math.max(tableWidth.value, viewportWidth.value));
 const gridTemplateColumns = computed(() => resolvedColumns.value
   .map((column) => `${column.resolvedWidth}px`)
   .join(' '));
 const sortedRows = computed(() => {
   if (props.remoteSort) return props.data.map((row, index) => ({ row, sourceIndex: index }));
-  return sortTableRows(props.data, resolvedColumns.value, innerSort.value);
+  return sortTableRows(props.data, declaredColumns.value, innerSort.value);
 });
 const visibleRange = computed(() => {
   // Scroll offsets and viewport measurements now belong to the body only.
@@ -211,7 +220,7 @@ const contentHeight = computed(() => (
 const rootStyle = computed(() => ({
   width: formatSize(props.width),
   height: formatSize(props.autoHeight
-    ? props.headerHeight + contentHeight.value + horizontalScrollbarHeight.value + frameBorderHeight.value
+    ? Math.max(props.headerHeight, renderedHeaderHeight.value) + contentHeight.value + horizontalScrollbarHeight.value + frameBorderHeight.value
     : props.height),
 }));
 const canvasStyle = computed(() => ({
@@ -220,12 +229,12 @@ const canvasStyle = computed(() => ({
   height: `${contentHeight.value}px`,
 }));
 const headerViewportStyle = computed(() => ({
-  height: `${props.headerHeight}px`,
+  minHeight: `${props.headerHeight}px`,
   // Match the body's usable width, excluding its native vertical scrollbar.
   width: viewportWidth.value > 0 ? `${viewportWidth.value}px` : '100%',
 }));
 const headerStyle = computed(() => ({
-  height: `${props.headerHeight}px`,
+  minHeight: `${props.headerHeight}px`,
   width: `${canvasWidth.value}px`,
   gridTemplateColumns: gridTemplateColumns.value,
 }));
@@ -359,7 +368,9 @@ function updateViewport() {
   const rootElement = rootRef.value;
   frameBorderHeight.value = rootElement ? rootElement.offsetHeight - rootElement.clientHeight : 0;
   viewportWidth.value = element.clientWidth;
+  measureColumns();
   viewportHeight.value = element.clientHeight;
+  renderedHeaderHeight.value = headerViewportRef.value?.offsetHeight || props.headerHeight;
   horizontalScrollbarHeight.value = element.offsetHeight - element.clientHeight;
   syncScrollBounds();
   scrollTop.value = element.scrollTop;

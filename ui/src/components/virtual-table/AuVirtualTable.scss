@@ -102,6 +102,24 @@
   flex: none;
 }
 
+.au-virtual-table__cell-content {
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.au-virtual-table [data-au-table-measure] > [data-au-table-content] {
+  flex: none;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.au-virtual-table [data-au-table-measure] .au-virtual-table__sort-button {
+  width: max-content;
+}
+
 .au-virtual-table__header-cell.is-fixed,
 .au-virtual-table__cell.is-fixed {
   position: sticky;

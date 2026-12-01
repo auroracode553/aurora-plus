@@ -24,13 +24,13 @@
     >
       <AuTableColumn type="selection" :selectable="canSelectRow" />
       <AuTableColumn type="index" label="#" />
-      <AuTableColumn prop="name" label="名称" :width="140" sortable />
-      <AuTableColumn prop="status" label="状态" :width="100">
+      <AuTableColumn prop="name" label="名称" :min-width="100" sortable />
+      <AuTableColumn prop="status" label="状态" :min-width="80">
         <template #default="{ value }">
           <span :class="{ 'table-demo__status--active': value === '进行中' }">{{ value }}</span>
         </template>
       </AuTableColumn>
-      <AuTableColumn prop="summary" label="摘要" :width="250" :flex-grow="1" />
+      <AuTableColumn prop="summary" label="摘要" :min-width="180" :flex-grow="2" />
     </AuTable>
   </div>
 </template>

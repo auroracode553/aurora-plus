@@ -49,8 +49,8 @@ Aurora Plus 是 Vue 3 通用组件库，npm 包名为 `aurora-plus`。公共 API
 | `AuLoading`、`vLoading` | 组件、指令及 `AuLoading.service(options)` 命令式加载服务 |
 | `AuLoadingSpinner` | 按钮、表单控件和数据组件复用的加载图标 |
 | `AuVirtualList` | 固定行高虚拟列表 |
-| `AuTable`、`AuTableColumn` | 默认无外框，支持声明式列、内容自适应行高、固定列、排序、行选择与索引列 |
-| `AuVirtualTable` | 共用列与选择 API 的固定行高虚拟表格，默认无外框 |
+| `AuTable`、`AuTableColumn` | 默认无外框，支持内容与容器自适应列宽、内容自适应行高、固定列、排序、行选择与索引列 |
+| `AuVirtualTable` | 共用自适应列宽与选择 API 的固定行高虚拟表格，默认无外框；任意长正文使用 `AuTable` |
 | `AuImagePreview` | 多图切换、缩放、拖拽与旋转图片预览器 |
 | `AuTree` | 支持虚拟滚动、选中与折叠的树形导航 |
 | `AuContextMenu` | 配置式右键菜单 |

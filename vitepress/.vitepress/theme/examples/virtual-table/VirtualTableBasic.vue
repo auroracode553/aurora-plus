@@ -23,14 +23,14 @@
       @rows-rendered="rendered = $event"
       @selection-change="selectedRows = $event"
     >
-      <AuTableColumn type="selection" :width="48" fixed />
-      <AuTableColumn prop="id" label="编号" :width="90" fixed sortable />
-      <AuTableColumn prop="name" label="名称" :width="180" :flex-grow="1" />
-      <AuTableColumn prop="owner" label="负责人" :width="130" sortable />
-      <AuTableColumn prop="status" label="状态" :width="110" align="center">
+      <AuTableColumn type="selection" fixed />
+      <AuTableColumn prop="id" label="编号" :min-width="80" fixed sortable />
+      <AuTableColumn prop="name" label="名称" :min-width="160" :flex-grow="2" />
+      <AuTableColumn prop="owner" label="负责人" :min-width="100" sortable />
+      <AuTableColumn prop="status" label="状态" :min-width="80" align="center">
         <template #default="{ value }"><span class="virtual-table-demo__status" :class="{ 'is-active': value === '进行中' }">{{ value }}</span></template>
       </AuTableColumn>
-      <AuTableColumn prop="updatedAt" label="更新时间" :width="160" />
+      <AuTableColumn prop="updatedAt" label="更新时间" :min-width="160" />
     </AuVirtualTable>
   </div>
 </template>

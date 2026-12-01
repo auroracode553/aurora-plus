@@ -6,13 +6,13 @@
     :header-height="36"
     row-key="id"
   >
-    <AuTableColumn prop="id" label="编号" :width="90" fixed />
-    <AuTableColumn prop="name" label="名称" :width="220" />
-    <AuTableColumn prop="owner" label="负责人" :width="160" />
-    <AuTableColumn prop="status" label="状态" :width="150" />
-    <AuTableColumn prop="progress" label="进度" :width="150" />
-    <AuTableColumn prop="updatedAt" label="更新时间" :width="220" />
-    <AuTableColumn prop="note" label="备注" :width="280" />
+    <AuTableColumn prop="id" label="编号" :min-width="60" fixed />
+    <AuTableColumn prop="name" label="名称" :min-width="140" />
+    <AuTableColumn prop="owner" label="负责人" :min-width="80" />
+    <AuTableColumn prop="status" label="状态" :min-width="80" />
+    <AuTableColumn prop="progress" label="进度" :min-width="70" />
+    <AuTableColumn prop="updatedAt" label="更新时间" :min-width="160" />
+    <AuTableColumn prop="note" label="备注" :min-width="180" :flex-grow="2" />
   </AuVirtualTable>
 </template>
 
