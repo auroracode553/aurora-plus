@@ -75,7 +75,7 @@ Teleport 不能超出宿主视图边界。受限高度下可通过 `tooltip-open
 | minimizeDisabled | 是否禁用最小化按钮 | boolean | false |
 | maximizeDisabled | 是否禁用最大化按钮与标题双击最大化 | boolean | false |
 | closeDisabled | 是否禁用关闭按钮 | boolean | false |
-| showTooltips | 是否显示控制按钮提示 | boolean | true |
+| showTooltips | 显式开启标题及控制按钮提示 | boolean | false |
 | tooltipPlacement | 控制按钮提示方向 | string | bottom |
 | tooltipShowAfter | 控制按钮提示延迟，单位 ms | number | 220 |
 | minimizeLabel | 最小化按钮提示 | string | 最小化 |

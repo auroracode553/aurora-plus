@@ -39,7 +39,7 @@
           :disabled="isDisabled(item)"
           :tabindex="!isDisabled(item) && (isSelected(item) || isInitialFocusable(item, index)) ? 0 : -1"
           :data-tree-index="index"
-          :title="resolveLabel(item)"
+          :title="showTooltip ? resolveLabel(item) : undefined"
           @click="selectItem(item)"
           @keydown="handleItemKeydown($event, item, index)"
         >
@@ -57,6 +57,7 @@ import { AuIcon } from '../icon/index.js';
 import { AuVirtualList } from '../virtual-list/index.js';
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   items: { type: Array, default: () => [] },
   selectedKey: { type: [String, Number], default: null },
   itemKey: { type: String, default: 'id' },

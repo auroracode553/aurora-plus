@@ -15,7 +15,7 @@
         @input="publish" @change="commit" />
       <div v-else class="au-color-picker__presets" role="group" aria-label="预设颜色">
         <AuColorSwatch v-for="preset in resolvedColors" :key="preset.color" :color="preset.color" :disabled="disabled"
-          :title="preset.name" :selected="preset.color === resolvedValue" :aria-label="preset.name"
+          :title="preset.name" :show-tooltip="showTooltip" :selected="preset.color === resolvedValue" :aria-label="preset.name"
           :aria-pressed="preset.color === resolvedValue" @click="selectSwatch(preset.color, $event)" />
       </div>
     </div>
@@ -31,6 +31,7 @@ import { DEFAULT_COLOR_PRESETS, normalizeColor } from '../../utils/color.js';
 
 defineOptions({ inheritAttrs: false });
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   modelValue: { type: String, default: '#000000' },
   fallback: { type: String, default: '#ffffff' },
   type: { type: String, default: '', validator: (value) => ['', 'fixed'].includes(value) },

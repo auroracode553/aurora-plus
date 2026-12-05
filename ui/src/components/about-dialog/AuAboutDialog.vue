@@ -4,6 +4,7 @@
     v-bind="$attrs"
     :model-value="modelValue"
     :title="title"
+    :show-tooltip="showTooltip"
     :width="width"
     @update:model-value="emit('update:modelValue', $event)"
     @open="emit('open')"
@@ -83,6 +84,7 @@ import AuReleaseNotes from '../release-notes/AuReleaseNotes.vue';
 defineOptions({ inheritAttrs: false });
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   modelValue: { type: Boolean, default: true },
   title: { type: String, default: '关于' },
   width: { type: [String, Number], default: 560 },

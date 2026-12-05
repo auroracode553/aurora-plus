@@ -67,7 +67,8 @@
         v-if="showPasswordToggle && type === 'password'"
         class="au-input__password-toggle au-action-control"
         type="button"
-        :title="passwordVisible ? '隐藏密码' : '显示密码'"
+        :title="showTooltip ? (passwordVisible ? '隐藏密码' : '显示密码') : undefined"
+        :aria-label="passwordVisible ? '隐藏密码' : '显示密码'"
         @mousedown.prevent
         @click="passwordVisible = !passwordVisible"
       >
@@ -113,6 +114,7 @@ defineOptions({ inheritAttrs: false });
 const FORM_ITEM_CONTEXT_KEY = Symbol.for('aurora-plus.form-item-context');
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   modelValue: { type: [String, Number], default: '' },
   type: { type: String, default: 'text' },
   size: {

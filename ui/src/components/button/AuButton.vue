@@ -5,6 +5,8 @@
     :type="nativeType"
     :disabled="disabled || loading"
     v-bind="$attrs"
+    :title="showTooltip ? title || undefined : undefined"
+    :aria-label="$attrs['aria-label'] || title || undefined"
     :aria-busy="loading || $attrs['aria-busy']"
     :style="buttonStyle"
     @click="handleClick"
@@ -29,6 +31,8 @@ import { AuIcon } from '../icon/index.js';
 defineOptions({ inheritAttrs: false });
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
+  title: { type: String, default: '' },
   type: {
     type: String,
     default: 'default',

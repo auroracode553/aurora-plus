@@ -56,8 +56,9 @@ const colorGroups = [
   {
     id: 'surface',
     title: '背景与遮罩',
-    description: '用于页面自有内容的弱背景、浮层底色、悬停反馈和模态遮罩。',
+    description: '用于页面画布、弱分区、浮层底色、悬停反馈和模态遮罩。',
     tokens: [
+      { name: '--au-color-background-page', label: 'Page 页面背景', description: '随明暗主题切换的页面基础画布' },
       { name: '--au-color-background-subtle', label: 'Soft 柔和背景', description: '弱分区与低对比内容背景' },
       { name: '--au-color-background-overlay', label: 'Overlay 浮层背景', description: '不透明浮层和高对比表面' },
       { name: '--au-color-background-hover', label: 'Hover 悬停背景', description: '轻量悬停与选择反馈' },

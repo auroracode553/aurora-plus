@@ -86,13 +86,14 @@ import menuRailSource from '../.vitepress/theme/examples/menu/MenuRail.vue?demo-
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | index | 菜单项唯一值 | string / number | 必填 |
-| label | 文本回退值，并为折叠模式提供鼠标提示 | string | '' |
+| label | 文本回退值及折叠模式无障碍名称 | string | '' |
 | icon | Aurora Plus 图标组件 | Component | null |
 | iconColor | 图标颜色 | string | '' |
 | badge | 尾部徽标文本；rail 模式下退化为右上角计数点 | string / number | '' |
 | indicator | 是否显示尾部状态点 | boolean | false |
 | disabled | 是否禁用当前项 | boolean | false |
-| title | 原生鼠标提示；折叠时默认回退为 label | string | '' |
+| title | 可选原生提示，showTooltip 开启时生效；折叠时回退为 label | string | '' |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 
 ### Slots
 

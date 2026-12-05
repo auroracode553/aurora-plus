@@ -48,6 +48,7 @@ import contextMenuBasicSource from '../.vitepress/theme/examples/context-menu/Co
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | modelValue / v-model | 是否显示菜单 | boolean | true |
 | items | 菜单 Section 数据 | AuContextMenuSection[] | [] |
 | position | 视口坐标 | { x: number, y: number } | { x: 0, y: 0 } |

@@ -41,6 +41,8 @@ import buttonIconsSource from '../.vitepress/theme/examples/button/ButtonIcons.v
 
 | 属性 | 说明 | 类型 | 可选值 | 默认值 |
 | --- | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | — | false |
+| title | 操作名称；showTooltip 开启时同时作为原生提示 | string | — | '' |
 | type | 视觉类型 | string | default / primary / success / info / warning / danger / menu | default |
 | selected | 是否选中 | boolean | — | undefined |
 | selectedColor | menu 类型的选中颜色，背景由组件自动生成 | string | 十六进制、rgb()、rgba() 等颜色值 | '' |

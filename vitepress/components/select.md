@@ -23,6 +23,7 @@ import selectBasicSource from '../.vitepress/theme/examples/select/SelectBasic.v
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | modelValue | 当前选中值 | string / number / boolean | '' |
 | size | 触发框尺寸与 [Input](/components/input#尺寸) 一致 | small / default / large | default |
 | disabled | 是否禁用 | boolean | false |

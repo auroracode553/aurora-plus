@@ -19,10 +19,11 @@
             <slot name="header" :close="close">
               <h2 class="au-dialog__title au-wrap-anywhere">{{ title }}</h2>
             </slot>
-            <AuTooltip v-if="showClose" :content="closeLabel" :disabled="!closeLabel">
+            <AuTooltip v-if="showClose" :content="closeLabel" :disabled="!showTooltip || !closeLabel">
               <AuButton
                 class="au-dialog__close"
                 :icon="IconX"
+                :aria-label="closeLabel"
                 circle
                 @click="close('close-button')"
               />
@@ -49,6 +50,7 @@ import { AuButton } from '../button/index.js';
 import { AuTooltip } from '../tooltip/index.js';
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   modelValue: { type: Boolean, default: true },
   title: { type: String, default: '' },
   width: { type: [String, Number], default: 'min(560px, calc(100vw - 32px))' },

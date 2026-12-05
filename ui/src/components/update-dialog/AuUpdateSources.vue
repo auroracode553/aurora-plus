@@ -24,7 +24,7 @@
         class="au-update-sources__item au-control-reset"
         :class="{ 'is-selected': item.id === source, 'is-error': item.status === 'error', 'is-disabled': disabled || item.disabled || !selectable, 'is-unavailable': item.disabled }"
         :disabled="disabled || item.disabled || !selectable"
-        :title="item.message || undefined"
+        :title="showTooltip ? item.message || undefined : undefined"
         @click="emit('select', item.id)"
       >
         <span class="au-update-sources__marker">
@@ -55,6 +55,7 @@ import { getUpdateSourceSummary } from './update-sources.js';
 
 // 内部展示组件只接收已整理的源列表，选择与任务规则由 AuUpdateDialog 处理。
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   sources: { type: Array, default: () => [] },
   source: { type: String, default: '' },
   activeSource: { type: String, default: '' },

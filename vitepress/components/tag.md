@@ -18,6 +18,7 @@ import exampleSource from '../.vitepress/theme/examples/tag/TagBasic.vue?demo-so
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | type | 语义类型：default / primary / success / warning / danger / info | string | default |
 | size | 尺寸：small / default / large | string | default |
 | dot | 显示语义色状态点 | boolean | false |

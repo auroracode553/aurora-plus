@@ -21,6 +21,29 @@ createApp(App).use(AuroraPlus).mount('#app');
 
 组件通过公共根节点类 `au` 统一关闭浏览器原生触摸高亮，内部元素继承该设置；独立浮层使用自身的公共根节点。触屏操作保留组件原有的按压、选中和焦点反馈。
 
+明暗主题通过 `setAuroraTheme` 切换，页面画布使用全局变量 `--au-color-background-page`，用法见[主题配置](./theme.md#页面背景)。
+
+## 操作提示
+
+组件内置的悬停、焦点及点击后提示默认关闭，原生 `title` 提示也须显式开启。需要时设置 `show-tooltip`；窗口标题栏使用 `show-tooltips`。按钮的 `title`、抽屉的 `close-label` 等文字仍可提供无障碍名称，单独设置这些文字不会开启气泡。
+
+```vue
+<script setup>
+import { ref } from 'vue';
+const open = ref(false);
+</script>
+
+<template>
+  <AuButton title="刷新数据">刷新</AuButton>
+  <AuButton show-tooltip title="刷新数据">刷新</AuButton>
+  <AuButton @click="open = true">打开详情</AuButton>
+  <AuDrawer v-model="open" show-tooltip title="详情" />
+  <AuWindowTitleBar show-tooltips title="工作台" />
+</template>
+```
+
+显式使用 `AuTooltip` 或 `AuHelpTooltip` 表示主动添加说明，按各自属性控制显示；表单校验、错误消息和操作确认沿各自机制展示。
+
 ## 按需导入
 
 ```vue

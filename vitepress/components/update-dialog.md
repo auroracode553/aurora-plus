@@ -76,6 +76,7 @@ import updateSourcesSource from '../.vitepress/theme/examples/update-dialog/Upda
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | modelValue / v-model | 是否显示 | boolean | false |
 | status | 当前更新状态，见下表 | string | idle |
 | title | 对话框顶部标题 | string | 软件更新 |

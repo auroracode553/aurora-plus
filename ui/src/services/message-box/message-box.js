@@ -15,6 +15,7 @@ function normalizeOptions(options) {
     confirmButtonType: normalized.confirmButtonType || 'primary',
     showCancelButton: normalized.showCancelButton !== false,
     showClose: normalized.showClose !== false,
+    showTooltip: normalized.showTooltip === true,
     closeLabel: normalized.closeLabel || '关闭',
     closeOnClickModal: Boolean(normalized.closeOnClickModal),
     closeOnPressEscape: normalized.closeOnPressEscape !== false,

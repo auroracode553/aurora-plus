@@ -25,7 +25,7 @@
 
     <div
       class="au-window-title-bar__title au-truncate"
-      :title="titleText || undefined"
+      :title="showTooltips ? titleText || undefined : undefined"
       @dblclick="handleTitleDoubleClick"
     >
       <slot name="title" :title="titleText">{{ titleText }}</slot>
@@ -160,7 +160,7 @@ const props = defineProps({
   minimizeDisabled: { type: Boolean, default: false },
   maximizeDisabled: { type: Boolean, default: false },
   closeDisabled: { type: Boolean, default: false },
-  showTooltips: { type: Boolean, default: true },
+  showTooltips: { type: Boolean, default: false },
   tooltipPlacement: { type: String, default: 'bottom' },
   tooltipShowAfter: { type: Number, default: 220 },
   minimizeLabel: { type: String, default: '最小化' },

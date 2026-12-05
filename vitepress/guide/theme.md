@@ -28,3 +28,16 @@ createApp(App).use(AuroraPlus, { theme: 'dark' }).mount('#app');
 ```
 
 有效值为 `light` 和 `dark`。传入无效值时不会修改当前设置。
+
+## 页面背景
+
+页面画布使用全局变量 `--au-color-background-page`，随库主题切换。`setAuroraTheme` 的第二个参数可指定主题容器，默认使用页面根元素；业务页面直接引用库变量，不重复维护明暗背景值。
+
+```css
+body {
+  background: var(--au-color-background-page);
+  color: var(--au-color-text-primary);
+}
+```
+
+页面画布与组件表面分别取色：菜单、卡片和浮层继续使用已有的表面变量，保留内容层次；次级表面与交互反馈保持各自语义。可用颜色变量见[颜色](./colors.md)。

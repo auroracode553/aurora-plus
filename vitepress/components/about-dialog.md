@@ -20,6 +20,7 @@ import aboutOverviewSource from '../.vitepress/theme/examples/about-dialog/About
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | modelValue / v-model | 是否显示 | boolean | true |
 | title | 对话框标题 | string | 关于 |
 | width | 宽度，数字按 px 处理，受视口约束 | string / number | 560 |

@@ -7,6 +7,7 @@
     :close-on-press-escape="options.closeOnPressEscape && !pending"
     :show-close="options.showClose && !pending"
     :close-label="options.closeLabel"
+    :show-tooltip="options.showTooltip"
     @close="handleDialogClose"
   >
     <div class="au-message-box__message au-wrap-anywhere">{{ options.message }}</div>

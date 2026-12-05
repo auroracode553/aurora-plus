@@ -23,6 +23,7 @@ import tabsBasicSource from '../.vitepress/theme/examples/tabs/TabsBasic.vue?dem
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | modelValue | 当前标签值 | string \| number | '' |
 | type | `default` 分段式、`simple` 简约式、`connected` 连体式 | 'default' \| 'simple' \| 'connected' | default |
 | items | 标签数组，支持 value、label、title、disabled | Array | [] |

@@ -34,10 +34,11 @@ import colorPickerFixedSource from '../.vitepress/theme/examples/color-picker/Co
 | --- | --- | --- | --- |
 | modelValue | 当前颜色，支持三位/六位 HEX 或 rgb(r, g, b)，更新时输出六位 HEX | string | #000000 |
 | type | 空值为自定义颜色；fixed 为固定色板 | '' / fixed | '' |
-| colors | 固定色板颜色。对象项的 `name` 用于悬浮提示和无障碍标签 | Array&lt;string &#124; { name: string; color: string }&gt; | 内置 12 色 |
+| colors | 固定色板颜色。对象项的 `name` 用于无障碍标签及可选提示 | Array&lt;string &#124; { name: string; color: string }&gt; | 内置 12 色 |
 | fallback | 当前值无效时的显示颜色；自身无效时使用白色 | string | #ffffff |
 | size | 控件直径与 [Input 的单行高度](/components/input#尺寸) 一致 | small / default / large | default |
 | disabled | 是否禁用 | boolean | false |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 
 ### Events
 
@@ -68,6 +69,7 @@ import colorPickerFixedSource from '../.vitepress/theme/examples/color-picker/Co
 | selected | 是否显示选中环和勾选标识 | boolean | false |
 | size | 尺寸 | small / default / large | default |
 | disabled | 是否禁用 | boolean | false |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | title | 自定义原生提示文字 | string | '' |
 
 ### Events

@@ -20,6 +20,7 @@ import exampleSource from '../.vitepress/theme/examples/page-header/PageHeaderBa
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | title | 标题 | string | '' |
 | description | 标题说明 | string | '' |
 | back | 显示返回按钮 | boolean | false |

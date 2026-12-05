@@ -67,7 +67,9 @@ const visibleRecords = computed(() => activeTab.value === 'saved'
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | modelValue / v-model | 是否显示 | boolean | false |
+| animated | 是否启用开合动画；false 时直接显示或隐藏，opened / closed 在对应界面更新完成时触发 | boolean | true |
 | title | 默认标题 | string |  |
 | direction | 打开方向：ltr 左侧、rtl 右侧、ttb 顶部、btt 底部 | string | rtl |
 | size | 水平方向为宽度，垂直方向为高度；数字转换为 px | string / number | min(420px, calc(100vw - 16px)) |
@@ -78,11 +80,12 @@ const visibleRecords = computed(() => activeTab.value === 'saved'
 | teleported | 是否 Teleport 到 appendTo | boolean | true |
 | appendTo | Teleport 目标节点或选择器 | string / object | body |
 | viewportPadding | 抽屉交互层的视口内边距；支持 CSS padding 简写，数字转换为 px | string / number | 0 |
+| contentPadding | 面板内部整体留白；支持 CSS padding 简写，数字转换为 px。可传入安全区，背景仍覆盖面板完整尺寸，标题、工具区、正文和底部操作位于留白内侧 | string / number | 0 |
 | closeOnClickModal | 点击模态交互层是否关闭 | boolean | true |
 | closeOnPressEscape | 按 Escape 是否关闭 | boolean | true |
 | showClose | 是否显示标题栏关闭按钮 | boolean | true |
 | withHeader | 是否渲染标题栏；关闭后标题、关闭按钮、header 与 header-actions 插槽均不渲染 | boolean | true |
-| closeLabel | 关闭按钮提示 | string | 关闭抽屉 |
+| closeLabel | 关闭按钮无障碍名称及可选提示 | string | 关闭抽屉 |
 | destroyOnClose | 关闭过渡完成后是否销毁内容 | boolean | false |
 | beforeClose | 关闭前守卫；接收 done，也支持返回布尔值或 Promise | (done) =&gt; void \| boolean \| Promise&lt;boolean&gt; | — |
 | zIndex | 基础层级；嵌套时实际层级至少比父浮层高 1，内部浮层自动继承 | number | 10000 |

@@ -6,6 +6,7 @@ Aurora Plus 全库使用统一外观，没有材质属性、档位、切换 API 
 
 | 文件 | 职责与调用关系 |
 | --- | --- |
+| `ui/src/theme/_tokens.scss` | 全局语义色；页面画布 `--au-color-background-page` 浅色为 RGB 241/243/247、深色为纯黑，与原生 HyperUI 的 pageBackground 对齐；次级、内容和浮层表面保留各自职责 |
 | `ui/src/theme/_config.scss` | 唯一的 `$surface-opacity=98%` 与 `surface-background()` 配方，供主题令牌、语义按钮及反色表面复用 |
 | `ui/src/theme/_surface-tokens.scss`、`_surfaces.scss`、`_glass.scss` | 分别维护表面颜色令牌、通用样式/能力回退与主题阴影；不重复定义底色 |
 | `ui/src/utils/glass/surface.js` | 公开 `createAuroraGlassSurface`，仅为框架外浮层设置固定磨砂、可选阴影和 CSS 按压类；内置组件不调用此适配器 |
@@ -80,7 +81,7 @@ Card、CollapseItem 和 MenuList 使用正文表面。MenuListItem 不使用悬�
 - Switch 使用不透明白色实体滑块和公共轻阴影，默认 200ms CSS 位置/轨道色过渡；拖动期间关闭过渡，直接跟随指针。不计算速度样本、形变或材质弹簧，窗口 blur 监听只在持有指针期间存在。
 - Switch 指针横移立即更新临时目标，RTL 反转方向；松手以 0.5 吸附，最多提交一次。取消、纵向接管、窗口失焦和失去可用性均恢复宿主值。宿主拒绝更新时，下一次 Vue 更新后回到绑定值，不保留另一份业务状态。
 - Slider 的拖动、键盘和外部值均直接定位，填充与实体滑块共用实际比例，不创建展示值弹簧或动画循环。原有 input/change 触发时机和键盘 range 保留，滑块不缩放。
-- 普通 CSS 状态默认 200ms、按压 85ms、释放 180ms、浮层进入/退出 250ms。Dialog/Drawer 的 Vue 退出生命周期、点击外部关闭、滚动锁和透明全屏交互层保持原机制。
+- 普通 CSS 状态默认 200ms、按压 85ms、释放 180ms、浮层进入/退出 250ms。Drawer 可通过 `animated=false` 关闭开合 CSS 过渡并直接显示或隐藏；Vue 进退生命周期仍执行。Dialog/Drawer 的点击外部关闭、滚动锁和透明全屏交互层保持原机制。
 - ImagePreview 使用独立灰色磨砂底幕隔离正文，blur=20px、saturate=75%；浅色画布承接透明图片，图片本身不做模糊。无 backdrop-filter 能力时底幕不透明。底幕仍服从现有 topOffset 和视口边界，缩放、拖动、关闭、滚动锁与退出生命周期不变。
 
 ## 生命周期、性能与平台边界

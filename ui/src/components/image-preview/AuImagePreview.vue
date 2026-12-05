@@ -52,7 +52,8 @@
         <button
           class="au-image-preview__close au-control-reset au-inline-center"
           type="button"
-          :title="closeLabel"
+          :title="showTooltip ? closeLabel : undefined"
+          :aria-label="closeLabel"
           @click="close('close-button')"
         >
           <AuIcon :icon="IconX" />
@@ -63,7 +64,8 @@
             class="au-image-preview__navigation is-previous au-control-reset au-inline-center"
             type="button"
             :disabled="!canShowPrevious"
-            :title="previousLabel"
+            :title="showTooltip ? previousLabel : undefined"
+            :aria-label="previousLabel"
             @click="showPrevious"
           >
             <AuIcon :icon="IconChevronLeft" />
@@ -72,7 +74,8 @@
             class="au-image-preview__navigation is-next au-control-reset au-inline-center"
             type="button"
             :disabled="!canShowNext"
-            :title="nextLabel"
+            :title="showTooltip ? nextLabel : undefined"
+            :aria-label="nextLabel"
             @click="showNext"
           >
             <AuIcon :icon="IconChevronRight" />
@@ -110,11 +113,11 @@
               :scale="scale"
               :rotation="rotation"
             >
-              <AuButtonGroupItem :icon="IconZoomOut" title="缩小" @click="zoomOut" />
-              <AuButtonGroupItem :icon="IconZoomIn" title="放大" @click="zoomIn" />
-              <AuButtonGroupItem :icon="IconArrowsMaximize" title="还原" @click="resetTransform" />
-              <AuButtonGroupItem :icon="IconRotate2" title="逆时针旋转" @click="rotateLeft" />
-              <AuButtonGroupItem :icon="IconRotateClockwise2" title="顺时针旋转" @click="rotateRight" />
+              <AuButtonGroupItem :show-tooltip="showTooltip" :icon="IconZoomOut" title="缩小" @click="zoomOut" />
+              <AuButtonGroupItem :show-tooltip="showTooltip" :icon="IconZoomIn" title="放大" @click="zoomIn" />
+              <AuButtonGroupItem :show-tooltip="showTooltip" :icon="IconArrowsMaximize" title="还原" @click="resetTransform" />
+              <AuButtonGroupItem :show-tooltip="showTooltip" :icon="IconRotate2" title="逆时针旋转" @click="rotateLeft" />
+              <AuButtonGroupItem :show-tooltip="showTooltip" :icon="IconRotateClockwise2" title="顺时针旋转" @click="rotateRight" />
             </slot>
           </AuButtonGroup>
         </div>
@@ -184,6 +187,7 @@ function normalizeRotation(value) {
 }
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   modelValue: { type: Boolean, default: true },
   images: { type: Array, default: () => [] },
   urlList: { type: Array, default: () => [] },

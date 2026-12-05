@@ -4,7 +4,8 @@
     :class="[`is-${size}`, { 'is-selected': selected, 'is-disabled': disabled, 'au-disabled': disabled }]"
     type="button"
     :disabled="disabled"
-    :title="title || '选择颜色'"
+    :title="showTooltip ? title || '选择颜色' : undefined"
+    :aria-label="$attrs['aria-label'] || title || '选择颜色'"
     @click="handleClick"
   >
     <span class="au-color-swatch__color au-grid-center" :style="{ backgroundColor: color }">
@@ -25,6 +26,7 @@ import { IconCheck } from '../../icons.js';
 import { AuIcon } from '../icon/index.js';
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   color: { type: String, default: '#000000' },
   selected: { type: Boolean, default: false },
   size: {

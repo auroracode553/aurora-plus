@@ -21,6 +21,7 @@ import treeBasicSource from '../.vitepress/theme/examples/tree/TreeBasic.vue?dem
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | items | 已展开为可见行的树节点数组 | Array | [] |
 | selectedKey | 当前选中节点 key | string \| number \| null | null |
 | itemKey | 节点 key 字段名 | string | id |

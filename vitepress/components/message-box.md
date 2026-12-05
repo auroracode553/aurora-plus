@@ -44,6 +44,7 @@ const confirmed = await AuMessageBox.confirm({
 
 | 配置 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | title | 标题 | string | '' |
 | message | 正文 | string / number | 必填 |
 | width | 确认框宽度 | string / number | min(420px, calc(100vw - 32px)) |
@@ -54,7 +55,7 @@ const confirmed = await AuMessageBox.confirm({
 | confirmButtonType | 确定按钮的 AuButton 类型 | AuButtonType | primary |
 | showCancelButton | 是否显示取消按钮 | boolean | true |
 | showClose | 是否显示右上角关闭按钮 | boolean | true |
-| closeLabel | 关闭按钮提示 | string | 关闭 |
+| closeLabel | 关闭按钮无障碍名称及可选提示 | string | 关闭 |
 | closeOnClickModal | 是否允许点击遮罩关闭 | boolean | false |
 | closeOnPressEscape | 是否允许按 Escape 关闭 | boolean | true |
 | beforeClose | 关闭前守卫 | (action, options) =&gt; boolean \| Promise&lt;boolean&gt; | — |

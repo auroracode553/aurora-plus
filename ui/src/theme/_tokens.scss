@@ -16,7 +16,8 @@
   --au-color-text-placeholder: #99a3b5;
   --au-color-text-disabled: #b5bdca;
 
-  /* 页面背景、浮层背景与交互反馈。 */
+  /* 页面画布、次级表面、浮层与交互反馈。 */
+  --au-color-background-page: rgb(241, 243, 247);
   --au-color-background-subtle: #edf1f8;
   --au-color-background-overlay: #ffffff;
   --au-color-background-hover: rgba(31, 44, 68, 0.07);
@@ -66,7 +67,8 @@
   --au-color-text-placeholder: rgba(235, 235, 245, 0.3);
   --au-color-text-disabled: rgba(235, 235, 245, 0.2);
 
-  /* 中性石墨表面避免深色界面坍缩成纯黑。 */
+  /* 纯黑页面画布与石墨组件表面分别取色，保留内容层次。 */
+  --au-color-background-page: rgb(0, 0, 0);
   --au-color-background-subtle: #202023;
   --au-color-background-overlay: #2c2c30;
   --au-color-background-hover: rgba(255, 255, 255, 0.08);

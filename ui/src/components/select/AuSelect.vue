@@ -78,7 +78,7 @@
                 'is-disabled': option.disabled,
               }"
               :data-option-index="option.index"
-              :title="option.title"
+              :title="showTooltip ? option.title : undefined"
               @pointerdown.prevent="highlightOption(option)"
               @pointerenter="highlightOption(option)"
               @click="selectOption(option, $event)"
@@ -230,6 +230,7 @@ const SELECT_ID_PREFIX = 'au-select-';
 let selectSeed = 0;
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   modelValue: { type: [String, Number, Boolean], default: '' },
   size: {
     type: String,

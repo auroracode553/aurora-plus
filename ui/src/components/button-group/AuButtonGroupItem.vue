@@ -5,6 +5,8 @@
     :type="nativeType"
     :disabled="disabled || loading"
     v-bind="$attrs"
+    :title="showTooltip ? title || undefined : undefined"
+    :aria-label="$attrs['aria-label'] || title || undefined"
     :style="itemStyle"
     @click="handleClick"
   >
@@ -27,6 +29,8 @@ import AuLoadingSpinner from '../loading/AuLoadingSpinner.vue';
 defineOptions({ inheritAttrs: false });
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
+  title: { type: String, default: '' },
   type: {
     type: String,
     default: 'default',

@@ -17,7 +17,8 @@
       :selected="isConnected ? isActive(item) : undefined"
       :disabled="item.disabled"
       :tabindex="item === focusableTab ? 0 : -1"
-      :title="item.title || undefined"
+      :title="showTooltip ? item.title || undefined : undefined"
+      v-bind="isConnected ? { showTooltip } : {}"
       @click="selectItem(item)"
     >
       <template v-if="isConnected">{{ item.label }}</template>
@@ -34,6 +35,7 @@ import { AuButtonGroup, AuButtonGroupItem } from '../button-group/index.js';
 import { useTabIndicator } from '../../utils/use-tab-indicator.js';
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   modelValue: { type: [String, Number], default: '' },
   items: { type: Array, default: () => [] },
   valueKey: { type: String, default: 'value' },

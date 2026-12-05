@@ -18,6 +18,7 @@ import imagePreviewBasicSource from '../.vitepress/theme/examples/image-preview/
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | modelValue | 显示状态，支持 v-model | boolean | true |
 | images / urlList | 图片对象或 URL 列表；images 优先 | array | [] |
 | initialIndex | 初始图片索引 | number | 0 |
@@ -35,8 +36,8 @@ import imagePreviewBasicSource from '../.vitepress/theme/examples/image-preview/
 | teleported / appendTo | 浮层挂载方式和目标 | boolean / string / Element | true / body |
 | topOffset | 顶部保留空间 | string / number | 0 |
 | zIndex | 层级 | number | 10000 |
-| closeLabel | 关闭按钮提示 | string | 关闭预览 |
-| previousLabel / nextLabel | 切图按钮提示 | string | 上一张图片 / 下一张图片 |
+| closeLabel | 关闭按钮无障碍名称及可选提示 | string | 关闭预览 |
+| previousLabel / nextLabel | 切图按钮无障碍名称及可选提示 | string | 上一张图片 / 下一张图片 |
 
 ## Events
 

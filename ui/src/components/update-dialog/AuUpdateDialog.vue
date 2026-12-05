@@ -3,6 +3,7 @@
     ref="dialogRef"
     v-bind="$attrs"
     :model-value="modelValue"
+    :show-tooltip="showTooltip"
     :title="title"
     :width="width"
     @update:model-value="emit('update:modelValue', $event)"
@@ -35,6 +36,7 @@
         :select="selectSource"
       >
         <AuUpdateSources
+          :show-tooltip="showTooltip"
           :sources="normalizedSources"
           :source="source"
           :active-source="effectiveActiveSource"
@@ -131,6 +133,7 @@ import { getUpdatePresentation, normalizeUpdateProgress, UPDATE_ERROR_STAGES, UP
 defineOptions({ inheritAttrs: false });
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   modelValue: { type: Boolean, default: false },
   status: { type: String, default: 'idle', validator: (value) => UPDATE_STATUSES.includes(value) },
   title: { type: String, default: '软件更新' },

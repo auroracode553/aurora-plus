@@ -2,6 +2,7 @@
   <Teleport :to="appendTo" :disabled="!teleported">
     <Transition
       name="au-drawer"
+      :css="animated"
       @after-enter="handleAfterEnter"
       @after-leave="handleAfterLeave"
     >
@@ -32,10 +33,11 @@
               <div v-if="$slots['header-actions']" class="au-drawer__header-actions">
                 <slot name="header-actions" :close="close"></slot>
               </div>
-              <AuTooltip v-if="showClose" :content="closeLabel" :disabled="!closeLabel">
+              <AuTooltip v-if="showClose" :content="closeLabel" :disabled="!showTooltip || !closeLabel">
                 <AuButton
                   class="au-drawer__close"
                   :icon="IconX"
+                  :aria-label="closeLabel"
                   circle
                   :disabled="closingPending"
                   @click="close('close-button')"
@@ -72,6 +74,8 @@ import { AuTooltip } from '../tooltip/index.js';
 defineOptions({ inheritAttrs: false });
 
 const props = defineProps({
+  animated: { type: Boolean, default: true },
+  showTooltip: { type: Boolean, default: false },
   modelValue: { type: Boolean, default: false },
   title: { type: String, default: '' },
   direction: {
@@ -91,6 +95,7 @@ const props = defineProps({
   teleported: { type: Boolean, default: true },
   appendTo: { type: [String, Object], default: 'body' },
   viewportPadding: { type: [String, Number], default: 0 },
+  contentPadding: { type: [String, Number], default: 0 },
   closeOnClickModal: { type: Boolean, default: true },
   closeOnPressEscape: { type: Boolean, default: true },
   showClose: { type: Boolean, default: true },
@@ -131,9 +136,11 @@ const overlayStyle = computed(() => ({
 const drawerStyle = computed(() => {
   const size = formatSize(props.size);
   const horizontal = props.direction === 'ltr' || props.direction === 'rtl';
-  return horizontal
+  const dimensions = horizontal
     ? { width: props.fullWidth ? '100%' : size, height: '100%', maxWidth: props.fullWidth ? '100%' : 'calc(100% - 16px)' }
     : { width: '100%', height: size, maxHeight: 'calc(100% - 16px)' };
+  // 安全区留在面板内部，背景仍覆盖完整尺寸。
+  return { ...dimensions, padding: formatSize(props.contentPadding) };
 });
 
 function formatSize(value) {

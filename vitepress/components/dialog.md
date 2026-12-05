@@ -21,6 +21,7 @@ import dialogBasicSource from '../.vitepress/theme/examples/dialog/DialogBasic.v
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | modelValue / v-model | 是否显示 | boolean | true |
 | title | 默认标题 | string | '' |
 | width | 宽度；数字转换为 px | string / number | min(560px, calc(100vw - 32px)) |
@@ -34,7 +35,7 @@ import dialogBasicSource from '../.vitepress/theme/examples/dialog/DialogBasic.v
 | closeOnOverlay | closeOnClickModal 的兼容属性 | boolean | false |
 | closeOnPressEscape | 按 Escape 是否关闭 | boolean | true |
 | showClose | 是否显示右上角关闭按钮 | boolean | true |
-| closeLabel | 关闭按钮提示 | string | 关闭 |
+| closeLabel | 关闭按钮无障碍名称及可选提示 | string | 关闭 |
 | zIndex | 基础层级；嵌套时实际层级至少比父浮层高 1，内部浮层自动继承 | number | 10000 |
 
 ### Events

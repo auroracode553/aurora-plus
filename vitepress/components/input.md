@@ -31,6 +31,7 @@ import inputSizesSource from '../.vitepress/theme/examples/input/InputSizes.vue?
 
 | 属性 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
 | modelValue | 当前输入值 | string / number | '' |
 | type | 输入形态；textarea 渲染多行控件，其余值作为原生 input 类型 | string | text |
 | size | 尺寸，可选 small / default / large | string | default |

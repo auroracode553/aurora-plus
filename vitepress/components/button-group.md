@@ -61,6 +61,8 @@ import buttonGroupFloatingSource from '../.vitepress/theme/examples/button-group
 | nativeType | 原生按钮类型：button / submit / reset | string | button |
 | icon | 图标组件 | Component | null |
 | disabled | 禁用操作项 | boolean | false |
+| showTooltip | 显式开启内置操作提示 | boolean | false |
+| title | 操作名称；showTooltip 开启时同时作为原生提示 | string | '' |
 | loading | 显示加载状态并禁用操作项 | boolean | false |
 
 ### AuButtonGroupItem Events

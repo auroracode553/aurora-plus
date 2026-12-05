@@ -20,12 +20,13 @@
             @mouseenter="hoverItem('', $event)"
             @focusin="activateItem('')"
           >
-            <AuTooltip v-for="item in section.items" :key="item.id" :content="item.label" placement="top">
+            <AuTooltip v-for="item in section.items" :key="item.id" :content="item.label" placement="top" :disabled="!showTooltip">
               <button
                 class="au-context-menu__tool-button au-grid-center au-disabled-text"
                 :class="{ 'is-danger': item.danger }"
                 type="button"
                 :disabled="item.disabled || selecting"
+                :aria-label="item.label"
                 @click="selectItem(item)"
               >
                 <AuIcon class="au-context-menu__tool-icon" :icon="item.icon" :color="iconColor" />
@@ -40,7 +41,7 @@
               class="au-context-menu__item au-menu-action"
               :class="{ 'is-danger': item.danger }"
               type="button"
-              :title="item.title"
+              :title="showTooltip ? item.title : undefined"
               :disabled="item.disabled || selecting"
               @mouseenter="hoverItem('', $event)"
               @focus="activateItem('')"
@@ -131,6 +132,7 @@ import { AuTooltip } from '../tooltip/index.js';
 const VIEWPORT_GAP = 8;
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   modelValue: { type: Boolean, default: true },
   items: { type: Array, default: () => [] },
   position: { type: Object, default: () => ({ x: 0, y: 0 }) },

@@ -11,7 +11,8 @@
       data-au-menu-item
       :disabled="itemDisabled"
       :tabindex="tabIndex"
-      :title="resolvedTitle"
+      :title="showTooltip ? resolvedTitle : undefined"
+      :aria-label="$attrs['aria-label'] || (collapsed ? label || title : undefined)"
       v-bind="$attrs"
       @click="handleClick"
     >
@@ -43,6 +44,7 @@ defineOptions({ inheritAttrs: false });
 const AU_MENU_CONTEXT_KEY = Symbol.for('aurora-plus.menu-context');
 
 const props = defineProps({
+  showTooltip: { type: Boolean, default: false },
   index: { type: [String, Number], required: true },
   label: { type: String, default: '' },
   icon: { type: [Object, Function], default: null },
