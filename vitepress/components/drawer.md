@@ -17,6 +17,27 @@ import drawerBasicSource from '../.vitepress/theme/examples/drawer/DrawerBasic.v
   <DrawerBasic />
 </DemoBlock>
 
+## 移动端底部抽屉
+
+设置 `type="mobile"` 启用移动端样式。抽屉从视口底部全宽展开，默认高度随内容变化，内容较长时只滚动正文。按住顶部横条向下拖动至少 64 CSS 像素，且位移以下拉为主，松手后收起。下拉与关闭按钮共用 `beforeClose`。
+
+`type` 由调用方根据界面选择，不自动随窗口宽度改变。`direction="btt"` 可以单独用于标准底部抽屉，移动端横条和手势由 `type="mobile"` 启用。
+
+```vue
+<script setup>
+import { ref } from 'vue';
+
+const open = ref(false);
+</script>
+
+<template>
+  <AuButton @click="open = true">打开详情</AuButton>
+  <AuDrawer v-model="open" type="mobile" title="详情">
+    <p>正文内容</p>
+  </AuDrawer>
+</template>
+```
+
 ## 固定工具区与标题操作
 
 标题操作放入 `header-actions`，标签页或筛选控件放入 `toolbar`。工具区位于标题栏和正文之间，只有正文滚动；`withHeader=false` 不影响工具区。`toolbar` 不添加内边距，填满宽度的标签页可直接使用 `AuTabs fill`。
@@ -71,16 +92,17 @@ const visibleRecords = computed(() => activeTab.value === 'saved'
 | modelValue / v-model | 是否显示 | boolean | false |
 | animated | 是否启用开合动画；false 时直接显示或隐藏，opened / closed 在对应界面更新完成时触发 | boolean | true |
 | title | 默认标题 | string |  |
-| direction | 打开方向：ltr 左侧、rtl 右侧、ttb 顶部、btt 底部 | string | rtl |
-| size | 水平方向为宽度，垂直方向为高度；数字转换为 px | string / number | min(420px, calc(100vw - 16px)) |
-| padding | 内边距：default 保留默认标题、正文和底部留白；compact 同时收紧三处留白；none 仅取消正文留白，标题与底部保持默认。工具区始终无内边距 | 'default' \| 'compact' \| 'none' | default |
+| type | 标准抽屉或移动端底部抽屉 | 'default' \| 'mobile' | default |
+| direction | 标准抽屉的打开方向：ltr 左侧、rtl 右侧、ttb 顶部、btt 底部。mobile 固定从底部打开 | string | rtl |
+| size | 水平方向为宽度，垂直方向为高度；数字转换为 px | string / number | 标准 min(420px, calc(100vw - 16px))，mobile 为 auto |
+| padding | 内边距：default 保留默认标题、正文和底部留白；compact 同时收紧三处留白；none 仅取消正文留白，标题与底部保持默认。工具区始终无内边距 | 'default' \| 'compact' \| 'none' | 标准 default，mobile 为 compact |
 | fullWidth | 左右侧抽屉铺满可用宽度，覆盖 size 与默认侧边留白，并移除圆角；上下抽屉不受影响 | boolean | false |
 | modal | 是否启用透明模态交互层 | boolean | true |
 | lockScroll | 显示期间是否锁定页面滚动 | boolean | true |
 | teleported | 是否 Teleport 到 appendTo | boolean | true |
 | appendTo | Teleport 目标节点或选择器 | string / object | body |
-| viewportPadding | 抽屉交互层的视口内边距；支持 CSS padding 简写，数字转换为 px | string / number | 0 |
-| contentPadding | 面板内部整体留白；支持 CSS padding 简写，数字转换为 px。可传入安全区，背景仍覆盖面板完整尺寸，标题、工具区、正文和底部操作位于留白内侧 | string / number | 0 |
+| viewportPadding | 抽屉交互层的视口内边距；支持 CSS padding 简写，数字转换为 px | string / number | 标准为 0，mobile 避让视口顶部安全区 |
+| contentPadding | 面板内部整体留白；支持 CSS padding 简写，数字转换为 px。面板背景仍覆盖完整尺寸 | string / number | 标准为 0，mobile 避让左右和底部安全区 |
 | closeOnClickModal | 点击模态交互层是否关闭 | boolean | true |
 | closeOnPressEscape | 按 Escape 是否关闭 | boolean | true |
 | showClose | 是否显示标题栏关闭按钮 | boolean | true |
@@ -97,7 +119,7 @@ const visibleRecords = computed(() => activeTab.value === 'saved'
 | update:modelValue | 组件内部请求关闭时更新绑定值 | (visible: boolean) |
 | open | 开始打开时触发 | — |
 | opened | 打开过渡结束后触发 | — |
-| close | 组件内部触发关闭时调用 | (reason: DrawerCloseReason) |
+| close | 组件内部触发关闭时调用，移动端下拉的原因为 swipe | (reason: DrawerCloseReason) |
 | closed | 关闭过渡结束后触发 | — |
 | before-close-error | beforeClose 抛出异常或 Promise reject | (error: unknown) |
 

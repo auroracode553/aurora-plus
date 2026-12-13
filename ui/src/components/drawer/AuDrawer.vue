@@ -16,14 +16,31 @@
       >
         <aside
           ref="drawerRef"
+          :role="mobileDrawer ? 'dialog' : undefined"
+          :aria-modal="mobileDrawer && modal || undefined"
+          :aria-label="mobileDrawer && !$attrs['aria-labelledby'] ? title || '抽屉' : undefined"
           v-bind="$attrs"
           class="au-drawer au-motion-panel au au-surface au-depth-overlay au-overlay-surface au-motion-state"
-          :class="['is-' + direction, 'is-padding-' + padding, { 'is-full-width': fullWidth && (direction === 'ltr' || direction === 'rtl') }]"
+          :class="['is-' + resolvedDirection, 'is-padding-' + resolvedPadding, {
+            'is-full-width': fullWidth && horizontal,
+            'is-mobile': mobileDrawer,
+            'is-dragging': dragging,
+          }]"
           :style="drawerStyle"
           tabindex="-1"
           @mousedown.stop
         >
           <template v-if="!destroyOnClose || contentRendered">
+            <div
+              v-if="mobileDrawer"
+              class="au-drawer__grip"
+              aria-hidden="true"
+              @pointerdown="startSwipe"
+              @pointermove="moveSwipe"
+              @pointerup="finishSwipe"
+              @pointercancel="cancelSwipe"
+              @lostpointercapture="cancelSwipe"
+            />
             <header v-if="hasHeader" class="au-drawer__header" :class="{ 'has-actions': $slots['header-actions'] }">
               <div class="au-drawer__heading">
                 <slot name="header" :close="close">
@@ -78,15 +95,19 @@ const props = defineProps({
   showTooltip: { type: Boolean, default: false },
   modelValue: { type: Boolean, default: false },
   title: { type: String, default: '' },
+  type: {
+    type: String,
+    default: 'default',
+    validator: (value) => ['default', 'mobile'].includes(value),
+  },
   direction: {
     type: String,
     default: 'rtl',
     validator: (value) => ['ltr', 'rtl', 'ttb', 'btt'].includes(value),
   },
-  size: { type: [String, Number], default: 'min(420px, calc(100vw - 16px))' },
+  size: [String, Number],
   padding: {
     type: String,
-    default: 'default',
     validator: (value) => ['compact', 'default', 'none'].includes(value),
   },
   fullWidth: { type: Boolean, default: false },
@@ -94,8 +115,8 @@ const props = defineProps({
   lockScroll: { type: Boolean, default: true },
   teleported: { type: Boolean, default: true },
   appendTo: { type: [String, Object], default: 'body' },
-  viewportPadding: { type: [String, Number], default: 0 },
-  contentPadding: { type: [String, Number], default: 0 },
+  viewportPadding: [String, Number],
+  contentPadding: [String, Number],
   closeOnClickModal: { type: Boolean, default: true },
   closeOnPressEscape: { type: Boolean, default: true },
   showClose: { type: Boolean, default: true },
@@ -121,31 +142,77 @@ const visible = ref(Boolean(props.modelValue));
 const rendered = ref(Boolean(props.modelValue));
 const contentRendered = ref(Boolean(props.modelValue));
 const closingPending = ref(false);
+const dragging = ref(false);
+const dragOffset = ref(0);
+const swipeCloseDistance = 64;
 
 let scrollLocked = false;
 let previouslyFocusedElement = null;
 let closeRequestId = 0;
+let swipe = null;
 
+const mobileDrawer = computed(() => props.type === 'mobile');
+const resolvedDirection = computed(() => mobileDrawer.value ? 'btt' : props.direction);
+const resolvedPadding = computed(() => props.padding ?? (mobileDrawer.value ? 'compact' : 'default'));
+const horizontal = computed(() => ['ltr', 'rtl'].includes(resolvedDirection.value));
 const hasHeader = computed(() => {
   return props.withHeader && Boolean(props.title || slots.header || slots['header-actions'] || props.showClose);
 });
 const overlayStyle = computed(() => ({
   zIndex: overlayLayer.value,
-  padding: formatSize(props.viewportPadding),
+  padding: formatSize(props.viewportPadding ?? (mobileDrawer.value ? 'env(safe-area-inset-top, 0px) 0px 0px' : 0)),
 }));
 const drawerStyle = computed(() => {
-  const size = formatSize(props.size);
-  const horizontal = props.direction === 'ltr' || props.direction === 'rtl';
-  const dimensions = horizontal
+  const size = formatSize(props.size ?? (mobileDrawer.value ? 'auto' : 'min(420px, calc(100vw - 16px))'));
+  const dimensions = horizontal.value
     ? { width: props.fullWidth ? '100%' : size, height: '100%', maxWidth: props.fullWidth ? '100%' : 'calc(100% - 16px)' }
     : { width: '100%', height: size, maxHeight: 'calc(100% - 16px)' };
-  // 安全区留在面板内部，背景仍覆盖完整尺寸。
-  return { ...dimensions, padding: formatSize(props.contentPadding) };
+  return {
+    ...dimensions,
+    padding: formatSize(props.contentPadding ?? (mobileDrawer.value
+      ? '0px env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px)' : 0)),
+    translate: mobileDrawer.value ? `0 ${dragOffset.value}px` : undefined,
+  };
 });
 
 function formatSize(value) {
   if (value === '' || value == null) return undefined;
   return typeof value === 'number' ? String(value) + 'px' : value;
+}
+
+function startSwipe(event) {
+  if (!event.isPrimary || event.button !== 0 || swipe || closingPending.value) return;
+  const handle = event.currentTarget;
+  handle.setPointerCapture(event.pointerId);
+  swipe = { handle, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY };
+  dragging.value = true;
+}
+
+function moveSwipe(event) {
+  if (event.pointerId !== swipe?.pointerId) return;
+  dragOffset.value = Math.max(0, event.clientY - swipe.startY);
+}
+
+function resetSwipe() {
+  const current = swipe;
+  swipe = null;
+  dragging.value = false;
+  dragOffset.value = 0;
+  if (current?.handle.hasPointerCapture(current.pointerId)) {
+    current.handle.releasePointerCapture(current.pointerId);
+  }
+}
+
+function finishSwipe(event) {
+  if (event.pointerId !== swipe?.pointerId) return;
+  const distance = event.clientY - swipe.startY;
+  const horizontalDistance = Math.abs(event.clientX - swipe.startX);
+  resetSwipe();
+  if (distance >= swipeCloseDistance && distance > horizontalDistance) close('swipe');
+}
+
+function cancelSwipe(event) {
+  if (event.pointerId === swipe?.pointerId) resetSwipe();
 }
 
 function setVisible(value) {
@@ -157,6 +224,7 @@ function setVisible(value) {
     emit('open');
     activateDrawer();
   } else {
+    resetSwipe();
     closeRequestId += 1;
     closingPending.value = false;
     visible.value = false;
@@ -166,6 +234,7 @@ function setVisible(value) {
 
 function commitClose(reason) {
   if (!visible.value) return;
+  resetSwipe();
   visible.value = false;
   emit('update:modelValue', false);
   emit('close', reason);
@@ -268,6 +337,7 @@ watch(
   () => props.modelValue,
   (value) => setVisible(Boolean(value))
 );
+watch(mobileDrawer, resetSwipe, { flush: 'sync' });
 
 onMounted(() => {
   if (visible.value) {
@@ -277,6 +347,7 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  resetSwipe();
   closeRequestId += 1;
   closingPending.value = false;
   deactivateDrawer();

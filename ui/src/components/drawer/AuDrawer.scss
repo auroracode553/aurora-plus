@@ -45,6 +45,33 @@
   border-radius: var(--au-radius-overlay) var(--au-radius-overlay) 0 0;
 }
 
+.au-drawer__grip {
+  flex: 0 0 22px;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.au-drawer__grip::before {
+  content: '';
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--au-color-text-secondary);
+}
+
+.au-drawer.is-dragging .au-drawer__grip {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .au-drawer__overlay:not(.au-drawer-enter-active, .au-drawer-leave-active) > .au-drawer.is-mobile:not(.is-dragging) {
+    transition: translate 160ms ease-out;
+  }
+}
+
 // 全宽侧向抽屉贴合可用区域边缘，不保留浮层圆角产生的空隙。
 .au-drawer.is-full-width {
   border-radius: 0;
