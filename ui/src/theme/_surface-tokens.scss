@@ -6,6 +6,7 @@
   --au-surface-background: #{config.surface-background(var(--au-color-background-overlay))};
   --au-surface-background-elevated: var(--au-surface-background);
   --au-surface-background-subtle: #{config.surface-background(var(--au-color-background-subtle))};
+  --au-edge-glass-background: #{config.edge-glass-background(var(--au-color-background-overlay))};
   --au-surface-border: var(--au-color-border-subtle);
   --au-surface-border-emphasis: var(--au-color-border-default);
   --au-surface-blur: 8px;

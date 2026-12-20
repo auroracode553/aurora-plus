@@ -7,7 +7,7 @@ Aurora Plus 全库使用统一外观，没有材质属性、档位、切换 API 
 | 文件 | 职责与调用关系 |
 | --- | --- |
 | `ui/src/theme/_tokens.scss` | 全局语义色；页面画布 `--au-color-background-page` 浅色为 RGB 241/243/247、深色为纯黑，与原生 HyperUI 的 pageBackground 对齐；次级、内容和浮层表面保留各自职责 |
-| `ui/src/theme/_config.scss` | 唯一的 `$surface-opacity=98%` 与 `surface-background()` 配方，供主题令牌、语义按钮及反色表面复用 |
+| `ui/src/theme/_config.scss` | 文字表面的 `$surface-opacity=98%` 与 `surface-background()` 配方，供主题令牌、语义按钮及反色表面复用；贴边/吸顶业务栏另用 `$edge-glass-opacity=40%` 与 `edge-glass-background()` |
 | `ui/src/theme/_surface-tokens.scss`、`_surfaces.scss`、`_glass.scss` | 分别维护表面颜色令牌、通用样式/能力回退与主题阴影；不重复定义底色 |
 | `ui/src/utils/glass/surface.js` | 公开 `createAuroraGlassSurface`，仅为框架外浮层设置固定磨砂、可选阴影和 CSS 按压类；内置组件不调用此适配器 |
 | `ui/src/utils/use-tab-indicator.js` | Tabs 选中层的布局坐标测量与定位 |
@@ -17,6 +17,7 @@ Aurora Plus 全库使用统一外观，没有材质属性、档位、切换 API 
 | `ui/src/utils/button-group-context.js` | ButtonGroup/FloatingToolbar 注入统一的尺寸、方向和配色，操作项与 Divider 通过 Vue 上下文读取 |
 | `ui/src/theme/mixins/_control-group.scss` | 胶囊边框、留白、操作项和图标尺寸的单一配方，由按钮组、工具条和操作项各自样式引用 |
 | `ui/src/theme/mixins/_window-chrome.scss` | WindowTitleBar/MenuBar 共用的贴边玻璃表面与菜单操作项布局 |
+| `ui/src/theme/mixins/_edge-glass.scss` | `AuEdgeBar`、`AuBottomTabBar` 共用的贴边浅玻璃层，只复用主题层覆盖率、磨砂和分隔线令牌 |
 | `ui/src/components/menu/AuMenu.scss`、`AuMenuItem.scss` | rail 栏体与入口几何，选中态使用公共 `interaction.selected`，主色用于图标与名称。[使用示例](../vitepress/components/menu.md#图标侧边栏) |
 | `ui/src/utils/use-submenu-hover.js`、`ui/src/theme/mixins/_submenu.scss` | MenuBar 与 ContextMenu 共用的悬停意图、关闭缓冲与透明鼠标通道 |
 
@@ -66,7 +67,7 @@ FloatingToolbar 自身提供 `button-group-context.js` 上下文，插槽内直�
 
 ## 表面绘制
 
-WindowTitleBar 和 MenuBar 的整栏使用公共固定磨砂，底色直接引用公共表面令牌，不单独维护透明度；分界线使用前景色的 6%。浅色呈清亮白色磨砂，深色采用石墨底，避免系统 Acrylic 的灰底主导长条外观。整栏不加高光与浮动阴影。标题栏默认高 32px，自绘窗口控件完整命中宽 40px、高度填满栏体，默认透明，悬停与按压使用铺满命中区的矩形反馈，不使用胶囊、内缩底面或按压缩放；键盘焦点保留内描边。标题栏在浏览器与 Electron 中均可渲染自绘外观和受控交互，仅在 Electron 中自动检测 Window Controls Overlay，启用后隐藏自绘控件并通过覆盖区环境变量预留位置及高度；独立的 `aurora-plus/electron` 主进程入口管理原生控件、主题与关闭意图，普通组件入口不引入 Electron。
+WindowTitleBar 和 MenuBar 的整栏使用公共固定磨砂，底色直接引用公共表面令牌，不单独维护透明度；分界线使用前景色的 6%。浅色呈清亮白色磨砂，深色采用石墨底，避免系统 Acrylic 的灰底主导长条外观。整栏不加高光与浮动阴影。`AuEdgeBar` 与 `AuBottomTabBar` 属于另一类贴边/吸顶业务栏：使用 40% 浅玻璃底色、8px 磨砂、saturate=160% 和半透明细分隔线，下方滚动正文清晰透出，不套用窗口栏的 98% 底色；覆盖率、磨砂与分隔线只由主题层令牌提供。标题栏默认高 32px，自绘窗口控件完整命中宽 40px、高度填满栏体，默认透明，悬停与按压使用铺满命中区的矩形反馈，不使用胶囊、内缩底面或按压缩放；键盘焦点保留内描边。标题栏在浏览器与 Electron 中均可渲染自绘外观和受控交互，仅在 Electron 中自动检测 Window Controls Overlay，启用后隐藏自绘控件并通过覆盖区环境变量预留位置及高度；独立的 `aurora-plus/electron` 主进程入口管理原生控件、主题与关闭意图，普通组件入口不引入 Electron。
 
 背景磨砂仅用于浮层和贴边栏，使用公共 `--au-surface-blur=8px`、`--au-surface-saturation=100%`；Dialog/Drawer 的浅/深 blur 为 16/8px，saturation=1.5。普通按钮、输入框、选择器控制区、按钮组和实体滑块不启用背景滤镜。表面直接通过公共 CSS 声明，不生成 Canvas 位移图、PNG data URL、SVG 滤镜或附加高光节点。
 
@@ -74,7 +75,7 @@ Button、ButtonGroupItem 和菜单操作项通过 CSS `:active` 缩放到 0.975�
 
 Card、CollapseItem 和 MenuList 使用正文表面。MenuListItem 不使用悬停或按压底色、按压缩放及行过渡；普通和语义色条目共用该规则，显式 `selected` 状态仍显示对应选中底色，点击、链接、禁用和键盘操作保持原语义。CollapseItem 的外轮廓为直角。`mixins/_surfaces.scss` 的 content 配方关闭标准与 WebKit 背景滤镜，避免长页面中大面积、嵌套表面随滚动重复合成。模态全屏交互层保持透明，图片预览保留独立底幕。
 
-颜色遵守原语义。全部文字表面统一使用 98% 覆盖率，浅色取白色、深色取主题石墨色；普通与 elevated 表面指向同一底色，subtle 只改变面色。MenuBar、Dropdown、ContextMenu、Popover、Tooltip、Select、日期/时间/树选择面板、Dialog、Drawer、Message/MessageBox、按钮组和工具条均沿公共令牌或同一 Sass 配方取色；Avatar 和 Tag 的语义浅底合成在公共底面上，Switch 关闭轨道和局部 Loading 也不再单独稀释底面。选中、悬停、禁用、进度/滑块和颜色预览继续使用各自的状态与数据色；透明内容容器、模态交互层和图片预览底幕保留既有职责。Button 不使用品牌投影或附加轮廓。禁用按钮无阴影和按压。表格、树和正文滚动容器不增加着色背景；固定列保留不透明的内容底色，避免横向滚动时后方文字透出并重叠。
+颜色遵守原语义。全部文字表面统一使用 98% 覆盖率（贴边/吸顶业务栏的浅玻璃层使用独立的 40% 口径），浅色取白色、深色取主题石墨色；普通与 elevated 表面指向同一底色，subtle 只改变面色。MenuBar、Dropdown、ContextMenu、Popover、Tooltip、Select、日期/时间/树选择面板、Dialog、Drawer、Message/MessageBox、按钮组和工具条均沿公共令牌或同一 Sass 配方取色；Avatar 和 Tag 的语义浅底合成在公共底面上，Switch 关闭轨道和局部 Loading 也不再单独稀释底面。选中、悬停、禁用、进度/滑块和颜色预览继续使用各自的状态与数据色；透明内容容器、模态交互层和图片预览底幕保留既有职责。Button 不使用品牌投影或附加轮廓。禁用按钮无阴影和按压。表格、树和正文滚动容器不增加着色背景；固定列保留不透明的内容底色，避免横向滚动时后方文字透出并重叠。
 
 ## 动效和提交
 

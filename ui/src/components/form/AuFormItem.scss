@@ -12,11 +12,6 @@
   display: block;
 }
 
-.au-form-item.has-message-space {
-  // 始终预留一行提示空间，校验和清空时不改变表单项间距。
-  padding-bottom: 20px;
-}
-
 .au-form-item__label {
   display: inline-flex;
   align-items: center;
@@ -84,16 +79,13 @@
   color: var(--au-color-success);
 }
 
+/* 校验消息只在出现时占据一行，无错误不预留空白。 */
 .au-form-item__message {
-  position: absolute;
-  top: 100%;
-  left: 0;
   padding: 4px 2px 0;
   overflow-wrap: anywhere;
 }
 
 .au-form-item.is-inline-message .au-form-item__message {
-  position: static;
   padding-top: 0;
   flex: none;
 }

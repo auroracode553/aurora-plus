@@ -1,0 +1,23 @@
+@use '../../theme/mixins/edge-glass';
+
+// 贴边栏统一复用主题层的浅玻璃配方，不自带覆盖率或模糊参数。
+.au-edge-bar {
+  @include edge-glass.bar;
+  color: var(--au-color-text-primary);
+}
+
+.au-edge-bar.is-viewport {
+  position: fixed;
+  inset-inline: 0;
+}
+
+.au-edge-bar.is-scroll {
+  position: sticky;
+  flex: none;
+}
+
+.au-edge-bar.is-top { top: 0; }
+.au-edge-bar.is-bottom { bottom: 0; }
+
+.au-edge-bar.is-divider.is-top { box-shadow: inset 0 -1px var(--au-edge-glass-divider); }
+.au-edge-bar.is-divider.is-bottom { box-shadow: inset 0 1px var(--au-edge-glass-divider); }

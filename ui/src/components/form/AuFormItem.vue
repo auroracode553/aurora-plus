@@ -11,7 +11,6 @@
         'is-success': resolvedState === 'success',
         'is-validating': resolvedState === 'validating',
         'is-inline-message': resolvedInlineMessage,
-        'has-message-space': messageEnabled && !resolvedInlineMessage,
         'is-asterisk-right': resolvedAsteriskPosition === 'right',
         'is-asterisk-hidden': form?.hideRequiredAsterisk.value,
       },

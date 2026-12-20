@@ -1,8 +1,14 @@
 $surface-opacity: 98%;
+// 贴边/吸顶业务栏的浅玻璃覆盖率与文字表面分开维护。
+$edge-glass-opacity: 40%;
 
 // 所有承载文字的表面共用覆盖率；状态色与反色也走同一配方。
 @function surface-background($color) {
   @return color-mix(in srgb, $color $surface-opacity, transparent);
+}
+
+@function edge-glass-background($color) {
+  @return color-mix(in srgb, $color $edge-glass-opacity, transparent);
 }
 
 $semantic-colors: (

@@ -5,6 +5,9 @@
   --au-glass-selection: rgb(0 0 0 / 10%);
   --au-glass-switch-on: rgb(52 199 89);
   --au-glass-switch-off: color-mix(in srgb, rgb(120 120 120) 20%, var(--au-surface-background));
+  --au-edge-glass-blur: 8px;
+  --au-edge-glass-saturation: 160%;
+  --au-edge-glass-divider: color-mix(in srgb, var(--au-color-border-subtle) 70%, transparent);
 }
 [data-au-theme='dark'] {
   --au-glass-shadow-color: rgb(0 0 0 / 18%);

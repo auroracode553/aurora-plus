@@ -1,0 +1,6 @@
+// 贴边/吸顶业务栏共用的浅玻璃层，覆盖率与磨砂参数只由主题层提供。
+// 只声明标准属性，由构建统一补齐前缀，避免混合声明被合并掉标准属性。
+@mixin bar {
+  background: var(--au-edge-glass-background);
+  backdrop-filter: blur(var(--au-edge-glass-blur)) saturate(var(--au-edge-glass-saturation));
+}

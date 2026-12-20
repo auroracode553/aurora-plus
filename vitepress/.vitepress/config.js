@@ -148,6 +148,7 @@ export default defineConfig({
           { text: 'MenuBar 应用菜单栏', link: '/components/menu-bar' },
           { text: 'MenuList 菜单列表', link: '/components/menu-list' },
           { text: 'Tabs 标签页', link: '/components/tabs' },
+          { text: 'BottomTabBar 底部标签栏', link: '/components/bottom-tab-bar' },
           { text: 'Tree 树形导航', link: '/components/tree' },
           { text: 'ContextMenu 右键菜单', link: '/components/context-menu' },
         ],
@@ -173,6 +174,7 @@ export default defineConfig({
         items: [
           { text: 'FloatingToolbar 浮动工具条', link: '/components/floating-toolbar' },
           { text: 'PageHeader 页面标题', link: '/components/page-header' },
+          { text: 'EdgeBar 贴边栏', link: '/components/edge-bar' },
           { text: 'WindowTitleBar 窗口标题栏', link: '/components/window-title-bar' },
           { text: 'UpdateDialog 更新对话框', link: '/components/update-dialog' },
         ],
