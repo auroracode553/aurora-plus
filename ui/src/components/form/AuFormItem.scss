@@ -5,7 +5,7 @@
   display: flex;
   align-items: flex-start;
   min-width: 0;
-  margin-bottom: 16px;
+  margin-bottom: 8px;
 }
 
 .au-form-item.is-label-top {
@@ -91,7 +91,7 @@
 }
 
 .au-form-item.is-small {
-  margin-bottom: 13px;
+  margin-bottom: 6px;
 }
 
 .au-form-item.is-small:not(.is-label-top) .au-form-item__label {
@@ -99,7 +99,7 @@
 }
 
 .au-form-item.is-large {
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .au-form-item.is-large:not(.is-label-top) .au-form-item__label {

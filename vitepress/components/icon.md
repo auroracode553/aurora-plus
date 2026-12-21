@@ -7,7 +7,7 @@ import iconBasicSource from '../.vitepress/theme/examples/icon/IconBasic.vue?dem
 
 # Icon 图标
 
-从 `aurora-plus/icons` 具名导入图标。图标在首次渲染时加载，同一图标的多个实例共享加载结果。
+从 `aurora-plus/icons` 具名导入图标，引入与加载规则见[使用图标](/guide/getting-started#使用图标)。
 
 ## 基础用法
 

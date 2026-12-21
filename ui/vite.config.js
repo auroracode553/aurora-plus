@@ -24,11 +24,11 @@ export default defineConfig({
     },
     cssCodeSplit: false,
     rolldownOptions: {
-      // Vue由业务项目提供，图标实现保留为按需请求的动态分块。
+      // Vue 由业务项目提供；图标共用动态实现块，不将各图标设为独立入口。
       external: ['vue', 'electron'],
       output: [
-        { format: 'es', exports: 'named', chunkFileNames: 'icons/[name]-[hash].js' },
-        { format: 'cjs', exports: 'named', chunkFileNames: 'icons/[name]-[hash].cjs' },
+        { format: 'es', exports: 'named', chunkFileNames: 'chunks/[name]-[hash].js' },
+        { format: 'cjs', exports: 'named', chunkFileNames: 'chunks/[name]-[hash].cjs' },
       ],
     },
   },
