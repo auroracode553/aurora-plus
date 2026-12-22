@@ -17,7 +17,7 @@ Aurora Plus 全库使用统一外观，没有材质属性、档位、切换 API 
 | `ui/src/utils/button-group-context.js` | ButtonGroup/FloatingToolbar 注入统一的尺寸、方向和配色，操作项与 Divider 通过 Vue 上下文读取 |
 | `ui/src/theme/mixins/_control-group.scss` | 胶囊边框、留白、操作项和图标尺寸的单一配方，由按钮组、工具条和操作项各自样式引用 |
 | `ui/src/theme/mixins/_window-chrome.scss` | WindowTitleBar/MenuBar 共用的贴边玻璃表面与菜单操作项布局 |
-| `ui/src/theme/mixins/_edge-glass.scss` | `AuEdgeBar`、`AuBottomTabBar` 共用的贴边浅玻璃层，只复用主题层覆盖率、磨砂和分隔线令牌 |
+| `ui/src/theme/mixins/_edge-glass.scss` | `AuEdgeBar`、`AuTabBar` 共用的贴边浅玻璃层，只复用主题层覆盖率、磨砂和分隔线令牌 |
 | `ui/src/components/menu/AuMenu.scss`、`AuMenuItem.scss` | rail 栏体与入口几何，选中态使用公共 `interaction.selected`，主色用于图标与名称。[使用示例](../vitepress/components/menu.md#图标侧边栏) |
 | `ui/src/utils/use-submenu-hover.js`、`ui/src/theme/mixins/_submenu.scss` | MenuBar 与 ContextMenu 共用的悬停意图、关闭缓冲与透明鼠标通道 |
 
@@ -67,7 +67,7 @@ FloatingToolbar 自身提供 `button-group-context.js` 上下文，插槽内直�
 
 ## 表面绘制
 
-WindowTitleBar 和 MenuBar 的整栏使用公共固定磨砂，底色直接引用公共表面令牌，不单独维护透明度；分界线使用前景色的 6%。浅色呈清亮白色磨砂，深色采用石墨底，避免系统 Acrylic 的灰底主导长条外观。整栏不加高光与浮动阴影。`AuEdgeBar` 与 `AuBottomTabBar` 属于另一类贴边/吸顶业务栏：使用 40% 浅玻璃底色、8px 磨砂、saturate=160% 和半透明细分隔线，下方滚动正文清晰透出，不套用窗口栏的 98% 底色；覆盖率、磨砂与分隔线只由主题层令牌提供。标题栏默认高 32px，自绘窗口控件完整命中宽 40px、高度填满栏体，默认透明，悬停与按压使用铺满命中区的矩形反馈，不使用胶囊、内缩底面或按压缩放；键盘焦点保留内描边。标题栏在浏览器与 Electron 中均可渲染自绘外观和受控交互，仅在 Electron 中自动检测 Window Controls Overlay，启用后隐藏自绘控件并通过覆盖区环境变量预留位置及高度；独立的 `aurora-plus/electron` 主进程入口管理原生控件、主题与关闭意图，普通组件入口不引入 Electron。
+WindowTitleBar 和 MenuBar 的整栏使用公共固定磨砂，底色直接引用公共表面令牌，不单独维护透明度；分界线使用前景色的 6%。浅色呈清亮白色磨砂，深色采用石墨底，避免系统 Acrylic 的灰底主导长条外观。整栏不加高光与浮动阴影。`AuEdgeBar` 与 `AuTabBar` 属于另一类贴边/吸顶业务栏：使用 40% 浅玻璃底色、8px 磨砂、saturate=160% 和半透明细分隔线，下方滚动正文清晰透出，不套用窗口栏的 98% 底色；覆盖率、磨砂与分隔线只由主题层令牌提供。标题栏默认高 32px，自绘窗口控件完整命中宽 40px、高度填满栏体，默认透明，悬停与按压使用铺满命中区的矩形反馈，不使用胶囊、内缩底面或按压缩放；键盘焦点保留内描边。标题栏在浏览器与 Electron 中均可渲染自绘外观和受控交互，仅在 Electron 中自动检测 Window Controls Overlay，启用后隐藏自绘控件并通过覆盖区环境变量预留位置及高度；独立的 `aurora-plus/electron` 主进程入口管理原生控件、主题与关闭意图，普通组件入口不引入 Electron。
 
 背景磨砂仅用于浮层和贴边栏，使用公共 `--au-surface-blur=8px`、`--au-surface-saturation=100%`；Dialog/Drawer 的浅/深 blur 为 16/8px，saturation=1.5。普通按钮、输入框、选择器控制区、按钮组和实体滑块不启用背景滤镜。表面直接通过公共 CSS 声明，不生成 Canvas 位移图、PNG data URL、SVG 滤镜或附加高光节点。
 

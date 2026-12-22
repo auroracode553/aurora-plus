@@ -1,0 +1,57 @@
+// 顶部导航栏：栏体不铺整片实色磨砂，只用上浓下淡的渐层模糊，内容从栏下方自然透上来。
+.au-nav-bar {
+  --au-nav-bar-tint: rgb(255 255 255 / 52%);
+  --au-nav-bar-blur: 18px;
+  --au-nav-bar-saturation: 150%;
+  --au-nav-bar-pad-inline: 16px;
+
+  padding: var(--au-nav-bar-inset-top) var(--au-nav-bar-pad-inline) var(--au-nav-bar-pad-bottom);
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+[data-theme='dark'] .au-nav-bar,
+[data-au-theme='dark'] .au-nav-bar {
+  --au-nav-bar-tint: rgb(0 0 0 / 32%);
+}
+
+// 渐层模糊：mask 让磨砂和淡色底一起向下淡出，避免整条栏与分隔线的硬边。
+.au-nav-bar::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--au-nav-bar-tint) 0%, transparent 100%);
+  backdrop-filter: blur(var(--au-nav-bar-blur)) saturate(var(--au-nav-bar-saturation));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 32%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 32%, transparent 100%);
+  content: '';
+  pointer-events: none;
+}
+
+.au-nav-bar__row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+}
+
+.au-nav-bar__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.au-nav-bar__title {
+  overflow: hidden;
+  color: var(--au-color-text-primary);
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

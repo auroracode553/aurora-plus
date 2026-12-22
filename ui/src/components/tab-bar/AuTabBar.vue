@@ -1,23 +1,23 @@
 <template>
   <AuEdgeBar
     v-bind="$attrs"
-    class="au-bottom-tab-bar"
-    placement="bottom"
+    class="au-tab-bar"
+    :placement="placement"
     attach="viewport"
     :z-index="zIndex"
   >
     <div
-      class="au-bottom-tab-bar__items"
+      class="au-tab-bar__items"
       @pointerdown="startPreview" @pointermove="updatePreview" @pointerup="finishPreview"
       @pointercancel="cancelPreview" @lostpointercapture="cancelPreview"
     >
       <button
         v-for="item in items" :key="resolveValue(item)" type="button"
-        class="au-bottom-tab-bar__item" :class="{ 'is-selected': isSelected(item) }"
+        class="au-tab-bar__item" :class="{ 'is-selected': isSelected(item) }"
         :aria-current="props.modelValue === resolveValue(item) ? 'page' : undefined"
         @click="event => { if (event.detail === 0) chooseItem(resolveValue(item)) }"
       >
-        <span class="au-bottom-tab-bar__icon" :style="iconStyle(item)" aria-hidden="true" />
+        <span class="au-tab-bar__icon" :style="iconStyle(item)" aria-hidden="true" />
         <span>{{ item.label }}</span>
       </button>
     </div>
@@ -33,6 +33,8 @@ const props = defineProps({
   items: { type: Array, default: () => [] },
   modelValue: { type: [String, Number], default: '' },
   valueKey: { type: String, default: 'value' },
+  // 栏体贴哪一侧边缘；位置是变体维度，走属性不改组件名。
+  placement: { type: String, default: 'bottom', validator: value => ['top', 'bottom'].includes(value) },
   zIndex: { type: Number, default: 40 },
 });
 const emit = defineEmits(['update:modelValue', 'change', 'select']);
@@ -91,4 +93,4 @@ function cancelPreview() {
 }
 </script>
 
-<style scoped lang="scss" src="./AuBottomTabBar.scss"></style>
+<style scoped lang="scss" src="./AuTabBar.scss"></style>

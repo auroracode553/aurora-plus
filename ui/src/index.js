@@ -24,7 +24,8 @@ import { AuDrawer } from './components/drawer/index.js';
 import { AuDivider } from './components/divider/index.js';
 import { AuDropdown } from './components/dropdown/index.js';
 import { AuEdgeBar } from './components/edge-bar/index.js';
-import { AuBottomTabBar } from './components/bottom-tab-bar/index.js';
+import { AuNavBar } from './components/nav-bar/index.js';
+import { AuTabBar } from './components/tab-bar/index.js';
 import { AuFloatingToolbar } from './components/floating-toolbar/index.js';
 import { AuForm, AuFormItem } from './components/form/index.js';
 import { AuIcon } from './components/icon/index.js';
@@ -96,7 +97,8 @@ const components = [
   AuDivider,
   AuDropdown,
   AuEdgeBar,
-  AuBottomTabBar,
+  AuNavBar,
+  AuTabBar,
   AuFloatingToolbar,
   AuForm,
   AuFormItem,
@@ -182,7 +184,8 @@ export {
   AuDivider,
   AuDropdown,
   AuEdgeBar,
-  AuBottomTabBar,
+  AuNavBar,
+  AuTabBar,
   AuFloatingToolbar,
   AuForm,
   AuFormItem,

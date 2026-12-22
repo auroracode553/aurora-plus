@@ -1,20 +1,20 @@
 <script setup>
 import DemoBlock from '../.vitepress/theme/components/DemoBlock.vue';
-import BottomTabBarBasic from '../.vitepress/theme/examples/bottom-tab-bar/BottomTabBarBasic.vue';
-import exampleSource from '../.vitepress/theme/examples/bottom-tab-bar/BottomTabBarBasic.vue?demo-source';
+import TabBarBasic from '../.vitepress/theme/examples/tab-bar/TabBarBasic.vue';
+import exampleSource from '../.vitepress/theme/examples/tab-bar/TabBarBasic.vue?demo-source';
 </script>
 
-# BottomTabBar 底部标签栏
+# TabBar 标签栏
 
-`AuBottomTabBar` 提供固定到视口底部的标签栏，按下与滑动只预览选中色，松手才提交选中值。栏体复用 `AuEdgeBar` 的浅玻璃表面。
+`AuTabBar` 提供贴边固定的一级导航标签栏，按下与滑动只预览选中色，松手才提交选中值。栏体复用 `AuEdgeBar` 的浅玻璃表面；贴哪一侧边缘由 `placement` 决定，默认底部。
 
 ## 基础用法
 
 <DemoBlock :source="exampleSource">
-  <BottomTabBarBasic />
+  <TabBarBasic />
 </DemoBlock>
 
-## BottomTabBar API
+## TabBar API
 
 ### Attributes
 
@@ -23,6 +23,7 @@ import exampleSource from '../.vitepress/theme/examples/bottom-tab-bar/BottomTab
 | modelValue / v-model | 当前选中项的值 | string / number | '' |
 | items | 标签项数组：`{ value, label, icon, color }`，`icon` 为图标 URL，`color` 为选中图标色 | array | [] |
 | valueKey | 取项值的字段名 | string | value |
+| placement | 栏体贴哪一侧边缘 | `'bottom' \| 'top'` | bottom |
 | zIndex | 栏体层级 | number | 40 |
 
 ### Events

@@ -1,10 +1,10 @@
-.au-bottom-tab-bar {
+.au-tab-bar {
   display: flex;
   flex-direction: column;
   min-height: 64px;
 }
 
-.au-bottom-tab-bar__items {
+.au-tab-bar__items {
   display: flex;
   flex: 1;
   min-height: 44px;
@@ -14,7 +14,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.au-bottom-tab-bar__item {
+.au-tab-bar__item {
   display: flex;
   flex: 1 1 0;
   min-width: 0;
@@ -31,9 +31,9 @@
   cursor: pointer;
 }
 
-.au-bottom-tab-bar__item.is-selected { color: var(--au-color-primary); }
+.au-tab-bar__item.is-selected { color: var(--au-color-primary); }
 
-.au-bottom-tab-bar__icon {
+.au-tab-bar__icon {
   width: 22px;
   height: 22px;
   flex: none;
